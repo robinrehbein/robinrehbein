@@ -1,20 +1,9 @@
-<script>
-
-import Header from "$lib/header/Header.svelte";
-
-</script>
 <svelte:head>
 	<title>About</title>
 	<meta name="description" content="About this app" />
 </svelte:head>
 
-<section>
-	<Header>
-		<h1 slot="title">About</h1>
-	</Header>
-</section>
-
-<div class="content">
+<div class="text-column">
 	<h1>About this app</h1>
 
 	<p>
@@ -31,15 +20,7 @@ import Header from "$lib/header/Header.svelte";
 	</p>
 
 	<p>
-		The <a href="/todos">TODOs</a> page illustrates SvelteKit's data loading and form handling. Try using
-		it with JavaScript disabled!
+		The <a href="/sverdle">Sverdle</a> page illustrates SvelteKit's data loading and form handling. Try
+		using it with JavaScript disabled!
 	</p>
 </div>
-
-<style>
-	.content {
-		width: 100%;
-		max-width: var(--column-width);
-		margin: var(--column-margin-top) auto 0 auto;
-	}
-</style>
