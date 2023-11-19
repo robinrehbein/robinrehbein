@@ -5,8 +5,8 @@ export default function launch(
 	{
 		duration,
 		delay = 0,
-		mousePos
-	}: { duration: number; delay?: number; mousePos: { x: number; y: number } }
+		mousePos = { x: 0, y: 0 }
+	}: { duration: number; delay?: number; mousePos?: { x: number; y: number } }
 ) {
 	// const x = event.clientX;
 	// const y = event.clientY;
