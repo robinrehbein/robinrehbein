@@ -9,7 +9,7 @@ export default function Privacy() {
         <h1 className="display font-medium text-[clamp(2.5rem,8vw,6rem)] mb-4">
           Datenschutz.
         </h1>
-        <p className="eyebrow text-green mb-12">Stand: 27. September 2026</p>
+        <p className="eyebrow text-green mb-12">Stand: 7. Dezember 2026</p>
         <nav aria-label="Auf dieser Seite" className="project-index mb-12">
           <a href="#website" className="eyebrow link-wavy">Website</a>
           <a href="#pocketpi" className="eyebrow link-wavy">PocketPi</a>
@@ -21,7 +21,7 @@ export default function Privacy() {
               Datenschutz auf einen Blick
             </h2>
             <p className="max-w-prose">
-              Diese Website ist eine statische Portfolio-Seite. Auf der Website
+              Diese Website ist eine persönliche Portfolio-Seite. Auf der Website
               selbst werden keine Cookies gesetzt und keine Tracking- oder
               Analyse-Dienste eingesetzt. Technisch notwendige Verbindungsdaten
               beim Seitenaufruf und Angaben aus E-Mail-Anfragen werden wie unten

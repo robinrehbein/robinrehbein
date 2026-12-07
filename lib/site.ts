@@ -310,7 +310,7 @@ export const positions: Position[] = [
     role: "Co-Founder",
     company: "Noah",
     companyUrl: "https://join-noah.de",
-    period: "2026 — today",
+    period: "01/2026 — today",
     current: true,
     brandColor: "#fc4c00",
     description:
@@ -352,7 +352,7 @@ export const positions: Position[] = [
     role: "Senior Consultant",
     company: "MHP — A Porsche Company",
     companyUrl: "https://mhp.com",
-    period: "08/2019 — 12/2021",
+    period: "08/2019 — 10/2022",
     current: false,
     brandColor: "#1d4ed8",
     brandDark: "#7b9bf5",
