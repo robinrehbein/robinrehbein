@@ -1,34 +1,42 @@
-# robinrehbein.de
+# Robin Rehbein
 
-Personal portfolio of Robin Rehbein — software engineer & web architect based in Stuttgart, Germany.
+Software Engineer & Web Architect in Stuttgart, Germany.
 
-React Router framework mode with React, Express, Vite and Tailwind CSS 4. Pages are server-rendered; no tracking.
+- **Co-Founder** at [Noah](https://join-noah.de) — building the shared account for groups without a legal form end-to-end across Kotlin/Ktor, React Router, and Kotlin Multiplatform
+- **Senior Software Engineer** at [Mimacom](https://mimacom.com) — designing and building software architecture and production systems for client teams
+- **Portfolio & Writing** — [robinrehbein.de](https://robinrehbein.de)
 
-## Development
+---
 
-Use Node 24 LTS (24.18.0 in the production image).
+## Selected Work
 
-```sh
-npm ci --include=dev
-npm run dev        # Vite development server
-npm run typecheck
-npm run build      # production output in build/
-npm test           # starts and stops the production server for HTTP checks
-npm start          # production Express server on port 8000
-```
+| Project | Role | Stack | Case Study |
+|---|---|---|---|
+| **Noah** | Co-founder · Product engineering | Kotlin · Ktor · React Router · KMP | [robinrehbein.de/work/noah](https://robinrehbein.de/work/noah) |
+| **artwerk studios** | Co-founder · Technical build | Next.js · Medusa · TypeScript | [robinrehbein.de/work/artwerk](https://robinrehbein.de/work/artwerk) |
+| **Kirchmaier & Staudacher** | Design collaboration · Development | Svelte · TypeScript | [robinrehbein.de/work/kirchmaier](https://robinrehbein.de/work/kirchmaier) |
+| **A&O Hotline** | Design & development | Next.js · Medusa · Stripe | [robinrehbein.de/work/aundohotline](https://robinrehbein.de/work/aundohotline) |
+| **Anahita Rehbein** | Design & development | React Router · Express · Tailwind CSS | [robinrehbein.de/work/anahitarehbein](https://robinrehbein.de/work/anahitarehbein) |
 
-Tests require a production build. TEST_BASE_URL can target an already running server instead.
+---
 
-## Deployment
+## Lab & Open-Source Projects
 
-Coolify builds the multistage Dockerfile from the reviewed commit. The production image runs as the unprivileged node user, listens on 0.0.0.0:8000 and includes an HTTP healthcheck. No database or secrets are required. ADMIN_PASSWORD and DENO_KV_PATH are obsolete and must not be configured.
+- **[Trailscape](https://github.com/robinrehbein/trailscape)** ([case study](https://robinrehbein.de/work/trailscape)) — Readiness-driven gravel and road cycling companion with loop routing, offline MapLibre maps, and Bluetooth sensors (`Kotlin · Jetpack Compose · MapLibre · GPL-3.0`)
+- **[Drops.](https://github.com/robinrehbein/drops.)** ([case study](https://robinrehbein.de/work/drops)) — Local-first home espresso bean memory and dial-in log with optional Ktor sync (`Kotlin Multiplatform · Compose · SQLDelight · Ktor`)
+- **[Dottie.](https://github.com/robinrehbein/dottie.)** ([case study](https://robinrehbein.de/work/dottie)) — Retro pixel reaction game for Android and Wear OS drawn entirely in code (`Kotlin · Jetpack Compose · Wear OS`)
+- **[Mephi the Daemon](https://github.com/robinrehbein/bevel-devil)** ([case study](https://robinrehbein.de/work/mephi)) — 144-level troll platformer for Android with a custom CRT pixel renderer (`Kotlin · Android`)
+- **[Mini Networks](https://github.com/robinrehbein/mini-networks)** ([case study](https://robinrehbein.de/work/mini-networks)) — Isometric network-routing strategy game from ISDN to fiber (`Kotlin · OpenGL ES · Android`)
+- **[Birdy](https://github.com/robinrehbein/birdy)** ([case study](https://robinrehbein.de/work/birdy)) — One-finger 3D low-poly arcade flyer (`Kotlin Multiplatform · Compose · OpenGL ES`)
+- **[PocketPi](https://github.com/robinrehbein/pocketpi)** ([case study](https://robinrehbein.de/work/pocketpi)) — Native Android and Wear OS remote client for coding agent sessions with end-to-end encryption (`Kotlin · Jetpack Compose · Wear OS`)
+- **[Junie Extensions](https://github.com/robinrehbein/junie-extensions)** ([overview](https://robinrehbein.de/work#lab)) — Extension marketplace for JetBrains Junie CLI with subagents, cross-session memory, and MCP workflows (`TypeScript`)
 
-## Structure
+---
 
-- app/root.tsx — document, shared navigation and footer
-- app/routes.ts and app/routes/ — explicit page routes and 404
-- server/index.ts — Express production server and security headers
-- components/ — React components
-- lib/site.ts — portfolio content
-- assets/styles.css — existing design system
-- static/ — fonts, photos and project imagery, preserved at their existing URLs
+## This Repository
+
+This repository powers [robinrehbein.de](https://robinrehbein.de) using React Router framework mode, React, Node 24 LTS, Express, Vite, and Tailwind CSS 4.
+
+- Local setup, test suite, architecture overview, and Coolify Docker deployment: **[DEVELOPMENT.md](./DEVELOPMENT.md)**
+- License: **[MIT](./LICENSE)**
+- Contact: [hello@robinrehbein.de](mailto:hello@robinrehbein.de)

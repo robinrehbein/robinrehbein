@@ -16,6 +16,10 @@ static/uploads/
 .claude/worktrees/
 .vite/
 .idea/
+.ai/
+.codex/
+.kilocode/
+.kilo/
 
 # React Router production artifacts
 build/
