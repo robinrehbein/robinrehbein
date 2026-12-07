@@ -28,7 +28,7 @@ Software Engineer & Web Architect in Stuttgart, Germany.
 - **[Mephi the Daemon](https://github.com/robinrehbein/bevel-devil)** ([case study](https://robinrehbein.de/work/mephi)) — 144-level troll platformer for Android with a custom CRT pixel renderer (`Kotlin · Android`)
 - **[Mini Networks](https://github.com/robinrehbein/mini-networks)** ([case study](https://robinrehbein.de/work/mini-networks)) — Isometric network-routing strategy game from ISDN to fiber (`Kotlin · OpenGL ES · Android`)
 - **[Birdy](https://github.com/robinrehbein/birdy)** ([case study](https://robinrehbein.de/work/birdy)) — One-finger 3D low-poly arcade flyer (`Kotlin Multiplatform · Compose · OpenGL ES`)
-- **[PocketPi](https://github.com/robinrehbein/pocketpi)** ([case study](https://robinrehbein.de/work/pocketpi)) — Native Android and Wear OS remote client for coding agent sessions with end-to-end encryption (`Kotlin · Jetpack Compose · Wear OS`)
+- **[PocketPi](https://robinrehbein.de/work/pocketpi)** *(private repository)* — Native Android and Wear OS remote client for coding agent sessions with end-to-end encryption (`Kotlin · Jetpack Compose · Wear OS`)
 - **[Junie Extensions](https://github.com/robinrehbein/junie-extensions)** ([overview](https://robinrehbein.de/work#lab)) — Extension marketplace for JetBrains Junie CLI with subagents, cross-session memory, and MCP workflows (`TypeScript`)
 
 ---
