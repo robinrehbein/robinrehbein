@@ -12,7 +12,7 @@ export default function Imprint() {
         <div className="grid gap-10">
           <section>
             <h2 className="display text-2xl font-semibold mb-3">
-              Angaben gemäß § 5 TMG
+              Angaben gemäß § 5 DDG
             </h2>
             <p>
               Robin Rehbein<br />
