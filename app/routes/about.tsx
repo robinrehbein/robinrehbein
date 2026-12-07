@@ -70,7 +70,7 @@ export default function About() {
         <SectionHead index="01" title="Positions." />
         <p className="max-w-prose mb-12">
           From network architecture at Deutsche Telekom to IoT platforms for
-          Porsche and{" "}
+          Porsche,{" "}
           <a
             href="https://impact-festival.earth"
             target="_blank"
@@ -80,7 +80,8 @@ export default function About() {
           >
             impact-driven web platforms
           </a>{" "}
-          at Neosfer: these are the places I have worked and what I built there.
+          at Neosfer, client engineering at Mimacom and co-founding Noah: these
+          are the places I have worked and what I built there.
         </p>
         <p className="font-serif italic font-medium text-lg mb-4">
           Current positions:
