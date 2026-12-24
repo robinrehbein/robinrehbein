@@ -2,7 +2,7 @@ export function meta() {
   return pageMeta(
     "/about",
     `About — ${site.name}, Software Engineer in Stuttgart`,
-    `Bio, career and certifications of ${site.name}, ${site.role} based in ${site.location}: Claude AI-assisted engineering, software architecture (CPSA-F), Scrum and AWS.`,
+    `Bio, career and certifications of ${site.name}, ${site.role} in Stuttgart: AI-assisted engineering, software architecture, Scrum and AWS.`,
     [aboutSchema(), breadcrumbs([["Home", "/"], ["About", "/about"]])],
     ogCard("about", "About"),
   );

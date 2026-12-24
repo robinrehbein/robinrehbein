@@ -53,6 +53,13 @@ for (const [path, status, content, title] of cases) {
     assert.equal(response.headers.get('x-frame-options'), 'DENY');
   });
 }
+test('search descriptions stay short enough to be shown in full', async () => {
+  for (const path of ['/', '/work', '/about', '/work/noah', '/work/trailscape']) {
+    const description = (await (await fetch(`${base}${path}`)).text()).match(/<meta name="description" content="([^"]*)"/)?.[1].replace(/&[^;]+;/g, "'");
+    assert.ok(description && description.length <= 160, `${path}: ${description?.length} characters`);
+  }
+});
+
 test('portrait is served as an image at its existing URL', async () => {
   const response = await fetch(`${base}/me_square.webp`);
   assert.equal(response.status, 200);

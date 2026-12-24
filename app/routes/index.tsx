@@ -2,7 +2,7 @@ export function meta() {
   return pageMeta(
     "/",
     `${site.name} — ${site.role} in Stuttgart`,
-    `${site.name}, ${site.role} based in ${site.location}. Co-founder of Noah and Senior Software Engineer at Mimacom — turning people's ideas into code since ${site.codingSince}. Projects, lab apps and open source.`,
+    `${site.role} in Stuttgart: co-founder of Noah, software and AI engineering at Mimacom. Turning people's ideas into code since ${site.codingSince}.`,
     [homeSchema()],
   );
 }
@@ -20,6 +20,7 @@ const MARQUEE_ITEMS = [
   "Stuttgart, Germany",
   `Turning ideas into code since ${site.codingSince}`,
   "Web architecture",
+  "AI engineering",
   "Design & development",
   "Claude certified",
 ];

@@ -47,7 +47,7 @@ export default function WorkDetail({ loaderData }: { loaderData: { slug: string 
         {found.project
           ? (
             <>
-              <h1 className="reveal reveal-1 display font-medium text-[clamp(3rem,10vw,8rem)] mb-10">{found.project.title}</h1>
+              <h1 className="reveal reveal-1 display font-medium text-[clamp(min(3rem,13vw),10vw,8rem)] mb-10">{found.project.title}</h1>
               <ProjectBody project={found.project} />
             </>
           )
