@@ -97,12 +97,12 @@ export const projects: Project[] = [
     index: "02",
     title: "artwerk studios",
     role: "Co-founder · Technical build",
-    status: "Showcase · Sales discontinued",
-    excerpt: "Personalized music posters, from a live preview to a premium print. I co-founded artwerk with two friends and focused on the technical build; the site remains online as a showcase.",
+    status: "Discontinued in 2026 · In dissolution",
+    excerpt: "Personalized music posters, from a live preview to a premium print. I co-founded artwerk with two friends and focused on the technical build. We discontinued the business in 2026, and the company is being dissolved.",
     href: "https://artwerk.store",
     summary: "Turn your favorite songs into personalized posters.",
     description:
-      "artwerk is a passion project I co-founded with two friends: turn a favorite song into a personalized poster, watch the live preview build in seconds, get it printed on premium paper in an environmentally friendly process. Built on Next.js with Medusa as the headless commerce backend. As a co-founder I leaned hardest into the technical build, but all three of us were hands-on across the whole thing — product, design, business, no strict lanes. Sales have since been discontinued; the site stays online as a showcase of what we built.",
+      "artwerk is a passion project I co-founded with two friends: turn a favorite song into a personalized poster, watch the live preview build in seconds, get it printed on premium paper in an environmentally friendly process. Built on Next.js with Medusa as the headless commerce backend. As a co-founder I leaned hardest into the technical build, but all three of us were hands-on across the whole thing — product, design, business, no strict lanes. We discontinued the business in 2026, and the company is being dissolved.",
     tech: "Next.js · Medusa · TypeScript",
     images: [
       "/macbook_artwerk_landing_light.webp",
@@ -335,7 +335,7 @@ export const positions: Position[] = [
     brandColor: "#5a776d",
     brandDark: "#93b5a8",
     description:
-      "Co-founded artwerk with two friends — an online shop where customers personalized posters from their favorite songs, built on Next.js with Medusa as the commerce backend. I leaned hardest into the technical build, but all three of us stayed hands-on across product, design and business. Sales have been discontinued; the site remains online as a showcase.",
+      "Co-founded artwerk with two friends — an online shop where customers personalized posters from their favorite songs, built on Next.js with Medusa as the commerce backend. I leaned hardest into the technical build, but all three of us stayed hands-on across product, design and business. We discontinued the business in 2026, and the company is being dissolved.",
   },
   {
     role: "Senior Developer",
