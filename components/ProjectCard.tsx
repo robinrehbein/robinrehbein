@@ -51,8 +51,8 @@ export function ProjectCard(props: { project: Project; flip?: boolean }) {
         <TechLine tech={project.tech} className="mb-4" />
         <p className="mb-8 max-w-prose">{project.excerpt}</p>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <a href={projectPath(project.slug)} className="eyebrow link-wavy link-wavy-brand" style={brand}>
-            Explore project →
+          <a href={projectPath(project.slug)} className="eyebrow link-wavy link-wavy-brand" style={brand} aria-label={project.caseStudy ? `Read the case study: ${project.title}` : undefined}>
+            {project.caseStudy ? "Read the case study →" : "Explore project →"}
           </a>
           {project.href && (
             <a href={project.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy link-wavy-brand" style={brand}>

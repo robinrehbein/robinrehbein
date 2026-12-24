@@ -165,6 +165,17 @@ test('work page links to every project and lab app page', async () => {
   }
 });
 
+test('home and work link to exactly the case studies that exist', async () => {
+  const get = async (path) => (await fetch(`${base}${path}`)).text();
+  for (const path of ['/', '/work']) {
+    assert.equal((await get(path)).match(/Read the case study →/g)?.length, 2, path);
+  }
+  const slugs = [...(await get('/sitemap.xml')).matchAll(/<loc>[^<]*\/work\/([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const withStory = [];
+  for (const slug of slugs) if ((await get(`/work/${slug}`)).includes('>The hard parts.<')) withStory.push(slug);
+  assert.deepEqual(withStory.sort(), ['noah', 'pocketpi']);
+});
+
 test('unknown project pages answer 404 and are not indexable', async () => {
   const response = await fetch(`${base}/work/does-not-exist`);
   assert.equal(response.status, 404);

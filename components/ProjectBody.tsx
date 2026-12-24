@@ -20,8 +20,8 @@ export function ProjectBody({ project, detailHref }: { project: Project; detailH
               </a>
             )}
             {detailHref && (
-              <a href={detailHref} className="eyebrow link-wavy" aria-label={`${project.title} project page`}>
-                Project page →
+              <a href={detailHref} className="eyebrow link-wavy" aria-label={project.caseStudy ? `Read the case study: ${project.title}` : `${project.title} project page`}>
+                {project.caseStudy ? "Read the case study →" : "Project page →"}
               </a>
             )}
           </div>

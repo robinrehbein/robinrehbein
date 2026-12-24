@@ -50,6 +50,8 @@ export function pageMeta(path: string, title: string, description: string, jsonL
 
 export interface Project {
   slug: string;
+  /** The project's page tells the longer story (lib/caseStudies.ts); links to it say so. */
+  caseStudy?: boolean;
   role: string;
   status?: string;
   excerpt: string;
@@ -74,6 +76,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "noah",
+    caseStudy: true,
     featured: true,
     brandColor: "#fc4c00",
     index: "01",
@@ -176,6 +179,8 @@ export const projects: Project[] = [
 
 export interface SideProject {
   slug: string;
+  /** The project's page tells the longer story (lib/caseStudies.ts); links to it say so. */
+  caseStudy?: boolean;
   title: string;
   /** Public link (usually GitHub). Omit for private projects. */
   href?: string;
@@ -227,6 +232,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     slug: "pocketpi",
+    caseStudy: true,
     title: "PocketPi",
     note: "Private repository",
     tagline: "Your coding agent's sessions, in your pocket.",
