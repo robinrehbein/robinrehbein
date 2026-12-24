@@ -2,11 +2,13 @@ import { useEffect, useRef } from "react";
 import { sizeOf, srcSetOf } from "@/lib/imageSizes.ts";
 import { type CloudData, createPointCloud, type PointCloud } from "@/lib/pointCloud.ts";
 
-export function CloudPortrait(props: { src: string; data: CloudData; alt: string; priority?: boolean; sizes: string; className?: string }) {
+/** `lazy` holds back the photo, the point data and the WebGL context until the picture is close to the viewport. */
+export function CloudPortrait(props: { src: string; data: CloudData; alt: string; priority?: boolean; lazy?: boolean; sizes: string; className?: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
   const { src, cols, rows, color } = props.data;
+  const lazy = props.lazy ?? false;
 
   useEffect(() => {
     const stage = stageRef.current, canvas = canvasRef.current, photo = photoRef.current;
@@ -28,9 +30,14 @@ export function CloudPortrait(props: { src: string; data: CloudData; alt: string
         else cloud = c;
       }).catch(() => { if (current === generation) photo.style.opacity = "1"; });
     }
-    sync(); motion.addEventListener("change", sync);
-    return () => { disposed = true; generation++; pending?.abort(); motion.removeEventListener("change", sync); cloud?.destroy(); };
-  }, [src, cols, rows, color]);
+    let near: IntersectionObserver | null = null;
+    const begin = () => { sync(); motion.addEventListener("change", sync); };
+    if (lazy) {
+      near = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { near?.disconnect(); begin(); } }, { rootMargin: "400px" });
+      near.observe(stage);
+    } else begin();
+    return () => { disposed = true; near?.disconnect(); generation++; pending?.abort(); motion.removeEventListener("change", sync); cloud?.destroy(); };
+  }, [src, cols, rows, color, lazy]);
 
   return (
     <div ref={stageRef} className={`cloud-fx relative overflow-hidden ${props.className ?? ""}`}>
@@ -42,6 +49,7 @@ export function CloudPortrait(props: { src: string; data: CloudData; alt: string
         sizes={props.sizes}
         src={props.src}
         alt={props.alt}
+        loading={lazy ? "lazy" : undefined}
         fetchPriority={props.priority ? "high" : undefined}
         className="cloud-fx-photo absolute inset-0 size-full object-cover object-top"
       />

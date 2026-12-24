@@ -8,7 +8,6 @@ export function meta() {
   );
 }
 import { altOf } from "@/lib/imageAlts.ts";
-import { sizeOf, srcSetOf } from "@/lib/imageSizes.ts";
 import { aboutSchema, breadcrumbs, ogCard } from "@/lib/seo.ts";
 import { brandStyle, certifications, likes, pageMeta, positions, site } from "@/lib/site.ts";
 import { PositionItem } from "@/components/PositionItem.tsx";
@@ -72,15 +71,13 @@ export default function About() {
         </div>
 
         <figure className="mt-16 md:mt-24">
-          <img
-            {...sizeOf(foundersPhoto)}
+          <CloudPortrait
+            lazy
             src={foundersPhoto}
-            srcSet={srcSetOf(foundersPhoto)}
-            sizes="(min-width: 1280px) 1200px, 94vw"
+            data={{ src: "/noah_founders_cloud.webp", cols: 800, rows: 540, color: true }}
             alt={altOf(foundersPhoto, "Noah's founders Fabian and Robin")}
-            loading="lazy"
-            decoding="async"
-            className="photo print-shadow w-full h-auto"
+            sizes="(min-width: 1280px) 1200px, 94vw"
+            className="photo print-shadow w-full aspect-[800/540]"
           />
           <figcaption className="font-serif italic font-medium text-lg mt-6">
             Fabian & me, founders of{" "}
