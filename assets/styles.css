@@ -452,6 +452,8 @@ button:disabled, button[aria-disabled="true"] { cursor: default; opacity: .35; }
 .icon-button:not([aria-disabled="true"]):is(:hover, :focus-visible) { box-shadow: 4px 4px 0 var(--color-green); transform: translate(-1px, -1px); }
 .icon-button[aria-disabled="true"] { box-shadow: none; }
 .strip { padding: 1rem 12px 1.25rem 0; }
+/* In a lab card the strip runs to the card's borders; its first image stays in line with the text. */
+.lab-card .strip { margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; }
 .gallery-image { position: relative; display: block; }
 .gallery-image:focus-visible { outline-offset: -6px; }
 .gallery-image img { height: 24rem; width: auto; max-width: none; }

@@ -24,7 +24,7 @@ export function LabCard({ project: sp, detailHref, asHeading = "h3" }: { project
       <p className="font-serif italic text-green mb-4">{sp.tagline}</p>
       <p className="mb-6">{sp.description}</p>
       {sp.images && <Gallery images={sp.images} title={sp.title} compact />}
-      <div className="flex flex-wrap gap-x-8 gap-y-3">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
         {sp.href
           ? (
             <a href={sp.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy lab-card-action">
