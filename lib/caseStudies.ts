@@ -17,7 +17,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "The architecture.",
         text: [
-          "Kotlin runs from the backend to the phones. The Android and iOS apps have native interfaces on top of one shared Kotlin Multiplatform core, which holds the domain logic and the API contracts. The web and admin apps are built with React Router and talk to the same Ktor backend.",
+          "Kotlin runs from the backend to the phones. The Android and iOS apps have native interfaces on top of one shared Kotlin Multiplatform core, which holds the domain logic and the API client. Below it sit the API contracts, written once in Kotlin and compiled into both the backend and the apps. The website and the internal admin app are built with React Router.",
         ],
         diagram: true,
       },
@@ -26,7 +26,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         text: ["React Native or Flutter would have shared more code. For an app that handles other people's money, we chose to share the logic and keep the rest native."],
         points: [
           { title: "Native interfaces", text: "Android feels like Android and iOS like iOS. Only the logic underneath is shared." },
-          { title: "One language", text: "Backend and apps speak Kotlin and use the same domain logic and API contracts, so a rule is written once." },
+          { title: "One language", text: "The apps share their domain logic. The API contracts and validation rules are shared with the backend too, so a rule is written once." },
           { title: "Close to the platform", text: "Security features such as biometrics and secure key storage are used directly, without a bridge in between." },
         ],
       },
@@ -36,7 +36,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         points: [
           { title: "A legally sound account", text: "The biggest challenge wasn't code. Banking is built around people and registered organizations, and our groups are neither. Finding a legally sound way to give them an account of their own was harder than any of the engineering." },
           { title: "Banking and identity", text: "Connecting to a banking partner and verifying identities means strict requirements, while signing up still has to feel simple to a teacher or a coach." },
-          { title: "Three platforms, a small team", text: "Web, Android and iOS have to stay in step. The shared core keeps the two apps aligned, and the common backend does the same for the web." },
+          { title: "Several platforms, a small team", text: "Android, iOS, the admin app and the backend have to agree on every field. The shared core and contracts keep the two apps aligned, and the admin app is type-checked against the API it calls." },
         ],
       },
       {
