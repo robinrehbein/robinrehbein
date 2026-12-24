@@ -19,7 +19,7 @@ export function loader() {
     ...projects.flatMap((p) => ["", `### ${p.title}`, `Page: ${site.url}${projectPath(p.slug)}${p.href ? ` · Live: ${p.href}` : ""}`, `Role: ${p.role}${p.status ? ` (${p.status})` : ""}`, `Tech: ${p.tech}`, "", p.description, ...caseStudy(p.slug)]),
     "",
     "## Lab apps and side projects",
-    ...sideProjects.flatMap((p) => ["", `### ${p.title}`, `Page: ${site.url}${projectPath(p.slug)}${p.href ? ` · Source: ${p.href}` : ""}`, `Tagline: ${p.tagline}`, `Tech: ${p.tech}`, "", p.description]),
+    ...sideProjects.flatMap((p) => ["", `### ${p.title}`, `Page: ${site.url}${projectPath(p.slug)}${p.href ? ` · Source: ${p.href}` : ""}`, `Tagline: ${p.tagline}`, `Tech: ${p.tech}`, "", p.description, ...caseStudy(p.slug)]),
     "",
     "## Certifications",
     ...certifications.map((c) => `- ${c.title}${c.issuer ? ` (${c.issuer}${c.year ? `, ${c.year}` : ""})` : ""}`),

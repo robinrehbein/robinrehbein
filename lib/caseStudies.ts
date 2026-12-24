@@ -46,4 +46,46 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  pocketpi: {
+    sections: [
+      {
+        title: "The problem.",
+        text: [
+          "A coding agent can work on its own for a while. Then it has a question, needs an approval or is simply done, and it waits until I'm back at the desk.",
+          "I wanted to start, watch and steer my agents from wherever I am, while the code and the agents stay on my own machines. And I didn't want a separate app for every agent.",
+        ],
+      },
+      {
+        title: "The architecture.",
+        text: [
+          "A small service, the hub, runs on the computer that has the code. It starts the agents, keeps track of their sessions and gives them their own Git worktrees when they need one. Phone and watch reach it through a relay that only passes on encrypted messages. The terminal talks to the hub directly.",
+          "Every agent speaks differently, so each kind gets its own driver. The apps see one protocol, no matter which agent is working.",
+        ],
+        diagram: true,
+      },
+      {
+        title: "Decisions.",
+        text: [],
+        points: [
+          { title: "Events, not a mirrored terminal", text: "The hub reads structured events from the agents. That is why a tool call, a question or a diff can be a proper native view on a small screen. A terminal view exists, but it is optional." },
+          { title: "One protocol, tested from both sides", text: "The apps are written in Kotlin, the hub in TypeScript. Both run their tests against the same example messages, so a change to the protocol has to work on both ends." },
+          { title: "A core with a size limit", text: "The hub's core may not grow beyond 25,000 lines, and a check enforces it. Extras such as chat search plug in as modules and can be removed without breaking the core." },
+        ],
+      },
+      {
+        title: "The hard parts.",
+        text: [],
+        points: [
+          { title: "Bad connections", text: "A phone loses its network all the time. After a reconnect, the app catches up on what it missed. If it is unclear whether a prompt arrived, it doesn't quietly send it again, because the agent could do the work twice." },
+          { title: "Trust", text: "A phone that can steer an agent can change code. Pairing takes a short-lived QR code plus a confirmation on the computer, every device gets its own key, and a lost one can be locked out." },
+          { title: "Agents without supervision", text: "Runs that nobody watches get limits for working time, cost and how many may run at once. One switch pauses them all." },
+          { title: "A round 1.5-inch display", text: "The watch app is not a smaller phone app. It shows status, takes short replies and answers questions. Approving straight from a notification is left out on purpose, because you couldn't see what you are approving." },
+        ],
+      },
+      {
+        title: "Where it stands.",
+        text: ["PocketPi is a personal project that I build for my own work. The Android app is in testing on Google Play, and the code is private."],
+      },
+    ],
+  },
 };

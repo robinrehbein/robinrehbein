@@ -95,6 +95,10 @@ test('Noah has a case study on its own page only', async () => {
   assert.match(await text('/work/noah'), /The hard parts\..*Several platforms/s);
   assert.match(await text('/work/noah'), /launches on Android and iOS first/);
   assert.match(await text('/llms-full.txt'), /#### The hard parts\./);
+  const pocketpi = await text('/work/pocketpi');
+  assert.match(pocketpi, /The architecture\..*Bad connections/s);
+  assert.match(pocketpi, /From the pocket to the agent/);
+  assert.match(await text('/llms-full.txt'), /Bad connections:/);
   assert.doesNotMatch(await text('/work/artwerk'), /The hard parts/);
 });
 test('lab projects and their assets are served', async () => {
