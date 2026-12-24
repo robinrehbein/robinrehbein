@@ -3,7 +3,7 @@ import { ThemeToggle } from "@/components/ThemeToggle.tsx";
 
 export function Nav(props: { currentPath?: string }) {
   const { currentPath } = props;
-  const isActive = (path: string) => currentPath === path ? "page" : undefined;
+  const isActive = (path: string) => currentPath === path ? "page" : path !== "/" && currentPath?.startsWith(`${path}/`) ? "true" : undefined;
 
   return (
     <header className="border-b-2 border-ink bg-paper/95 sticky top-0 z-50 backdrop-blur-sm">
@@ -16,21 +16,21 @@ export function Nav(props: { currentPath?: string }) {
           <a
             href="/"
             aria-current={isActive("/")}
-            className="nav-link eyebrow hover:text-green transition-colors aria-[current=page]:text-green"
+            className="nav-link eyebrow hover:text-green transition-colors aria-[current]:text-green"
           >
             Home
           </a>
           <a
             href="/work"
             aria-current={isActive("/work")}
-            className="nav-link eyebrow hover:text-green transition-colors aria-[current=page]:text-green"
+            className="nav-link eyebrow hover:text-green transition-colors aria-[current]:text-green"
           >
             Work
           </a>
           <a
             href="/about"
             aria-current={isActive("/about")}
-            className="nav-link eyebrow hover:text-green transition-colors aria-[current=page]:text-green"
+            className="nav-link eyebrow hover:text-green transition-colors aria-[current]:text-green"
           >
             About
           </a>

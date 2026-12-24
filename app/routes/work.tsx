@@ -4,13 +4,14 @@ export function meta() {
     `Work — ${site.name}: Projects, Apps & Open Source`,
     `Projects ${site.name} has designed, built or co-founded — Noah, artwerk studios, Kirchmaier & Staudacher and more — plus lab apps and open-source side projects like Trailscape, PocketPi and Birdy.`,
     [workSchema(), breadcrumbs([["Home", "/"], ["Work", "/work"]])],
+    ogCard("work", "Work"),
   );
 }
 import { brandStyle, pageMeta, projects, sideProjects, site } from "@/lib/site.ts";
 import { SectionHead } from "@/components/SectionHead.tsx";
 import { ProjectBody } from "@/components/ProjectBody.tsx";
 import { LabCard } from "@/components/LabCard.tsx";
-import { breadcrumbs, projectPath, workSchema } from "@/lib/seo.ts";
+import { breadcrumbs, ogCard, projectPath, workSchema } from "@/lib/seo.ts";
 
 export default function Work() {
   const labIndex = String(projects.length + 1).padStart(2, "0");

@@ -82,7 +82,8 @@ test('lab projects and their assets are served', async () => {
 test('project navigation preserves full case studies and offers direct home links', async () => {
   const home = await (await fetch(`${base}/`)).text();
   const work = await (await fetch(`${base}/work`)).text();
-  assert.match(home, /href="\/work#noah"/);
+  assert.match(home, /href="\/work\/noah"/);
+  assert.match(home, /href="\/work\/trailscape"/);
   assert.match(home, /href="https:\/\/join-noah.de"/);
   assert.match(work, /aria-label="Project index"/);
   for (const slug of ['noah', 'artwerk', 'kirchmaier']) assert.ok(work.includes(`id="${slug}"`));
@@ -152,4 +153,58 @@ test('sitemap lists the project pages with images, llms files point at them', as
   assert.match(full.headers.get('content-type'), /^text\/markdown/);
   const text = await full.text();
   assert.ok(text.includes('Crash-safe GPS recording') && text.includes('Banks usually only open an account'));
+});
+
+test('offline artwerk shop is no longer linked anywhere', async () => {
+  for (const path of ['/', '/work', '/work/artwerk', '/about', '/llms.txt', '/llms-full.txt']) {
+    const body = await (await fetch(`${base}${path}`)).text();
+    assert.ok(!body.includes('artwerk.store') && !body.includes('undefined"'), path);
+  }
+});
+
+test('every srcset copy and social card exists', async () => {
+  const urls = new Set();
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/robinrehbein\.de([^<]*)<\/loc>/g)) {
+    const html = await (await fetch(`${base}${loc || '/'}`)).text();
+    for (const [, set] of html.matchAll(/srcset="([^"]+)"/gi)) for (const part of set.split(', ')) urls.add(part.split(' ')[0]);
+    urls.add(html.match(/property="og:image" content="https:\/\/robinrehbein\.de([^"]+)"/)[1]);
+  }
+  assert.ok(urls.size > 40);
+  for (const url of urls) {
+    const res = await fetch(`${base}${url}`);
+    assert.equal(res.status, 200, url);
+    assert.match(res.headers.get('content-type'), /^image\//, url);
+  }
+});
+
+test('gallery images describe their content', async () => {
+  const work = await (await fetch(`${base}/work`)).text();
+  assert.doesNotMatch(work, /alt="[^"]* — image \d+"/);
+});
+
+test('fonts and images are cached', async () => {
+  const font = await fetch(`${base}/fonts/Anaheim-Regular.woff2`);
+  assert.match(font.headers.get('cache-control'), /max-age=31536000, immutable/);
+  const image = await fetch(`${base}/me_square.webp`);
+  assert.match(image.headers.get('cache-control'), /max-age=86400/);
+});
+
+test('content security policy covers every inline script with a fresh nonce', async () => {
+  const nonces = [];
+  for (const path of ['/', '/work/noah', '/missing-migration-check']) {
+    const res = await fetch(`${base}${path}`);
+    const nonce = res.headers.get('content-security-policy').match(/'nonce-([^']+)'/)[1];
+    nonces.push(nonce);
+    const html = await res.text();
+    for (const [tag] of html.matchAll(/<script\b[^>]*>/g)) {
+      if (!tag.includes('application/ld+json')) assert.ok(tag.includes(`nonce="${nonce}"`), `${path}: ${tag}`);
+    }
+  }
+  assert.equal(new Set(nonces).size, nonces.length);
+});
+
+test('project pages mark Work as the current section', async () => {
+  const html = await (await fetch(`${base}/work/noah`)).text();
+  assert.match(html, /<a href="\/work" aria-current="true"/);
 });

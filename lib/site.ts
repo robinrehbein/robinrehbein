@@ -20,10 +20,10 @@ export function snippet(text: string, max = 158) {
 }
 
 /** Title, description, canonical, Open Graph and Twitter tags (and optional JSON-LD) for an indexable page. */
-export function pageMeta(path: string, title: string, description: string, jsonLd: object[] = []) {
+export function pageMeta(path: string, title: string, description: string, jsonLd: object[] = [], card?: { image: string; alt: string }) {
   const url = absoluteUrl(path);
-  const image = `${site.url}/og-image.jpg`;
-  const alt = `${site.name} — ${site.role}`;
+  const image = absoluteUrl(card?.image ?? "/og-image.jpg");
+  const alt = card?.alt ?? `${site.name} — ${site.role}`;
   return [
     { title },
     { name: "description", content: description },
@@ -55,7 +55,8 @@ export interface Project {
   excerpt: string;
   index: string;
   title: string;
-  href: string;
+  /** The live site. Omit when it is offline. */
+  href?: string;
   summary: string;
   description: string;
   tech: string;
@@ -87,6 +88,7 @@ export const projects: Project[] = [
     images: [
       "/noah_landing_desktop.webp",
       "/noah_landing_mobile.webp",
+      "/noah_founders.webp",
     ],
   },
   {
@@ -99,7 +101,6 @@ export const projects: Project[] = [
     role: "Co-founder · Technical build",
     status: "Discontinued in 2026 · In dissolution",
     excerpt: "Personalized music posters, from a live preview to a premium print. I co-founded artwerk with two friends and focused on the technical build. We discontinued the business in 2026, and the company is being dissolved.",
-    href: "https://artwerk.store",
     summary: "Turn your favorite songs into personalized posters.",
     description:
       "artwerk is a passion project I co-founded with two friends: turn a favorite song into a personalized poster, watch the live preview build in seconds, get it printed on premium paper in an environmentally friendly process. Built on Next.js with Medusa as the headless commerce backend. As a co-founder I leaned hardest into the technical build, but all three of us were hands-on across the whole thing — product, design, business, no strict lanes. We discontinued the business in 2026, and the company is being dissolved.",
@@ -275,7 +276,8 @@ export const sideProjects: SideProject[] = [
 export interface Position {
   role: string;
   company: string;
-  companyUrl: string;
+  /** Omit when the company's site is offline. */
+  companyUrl?: string;
   period: string;
   current: boolean;
   description: string;
@@ -329,7 +331,6 @@ export const positions: Position[] = [
   {
     role: "Co-Founder",
     company: "artwerk studios",
-    companyUrl: "https://artwerk.store",
     period: "03/2023 — 2026",
     current: false,
     brandColor: "#5a776d",

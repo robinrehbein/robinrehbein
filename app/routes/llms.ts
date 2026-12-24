@@ -19,7 +19,7 @@ export function loader() {
     ...positions.map((p) => `- ${p.role} at ${p.company} (${p.period}): ${p.description}`),
     "",
     "## Projects",
-    ...projects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}) — ${p.role}. ${p.description} Tech: ${p.tech}. Live: ${p.href}`),
+    ...projects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}) — ${p.role}. ${p.description} Tech: ${p.tech}.${p.href ? ` Live: ${p.href}` : ""}`),
     "",
     "## Side projects",
     ...sideProjects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}): ${p.tagline}${p.href ? ` Source: ${p.href}` : ""}`),

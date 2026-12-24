@@ -31,4 +31,5 @@ Coolify builds the multistage Dockerfile from the reviewed commit. The productio
 - `components/` — React components
 - `lib/site.ts` — portfolio content
 - `assets/styles.css` — existing design system
+- `scripts/images.mjs` — regenerates `static/img/` (srcset copies) and `static/og/` (social cards) after image or project changes
 - `static/` — fonts, photos and project imagery, preserved at their existing URLs

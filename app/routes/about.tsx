@@ -4,9 +4,10 @@ export function meta() {
     `About — ${site.name}, Software Engineer in Stuttgart`,
     `Bio, career and certifications of ${site.name}, ${site.role} based in ${site.location}: Claude AI-assisted engineering, software architecture (CPSA-F), Scrum and AWS.`,
     [aboutSchema(), breadcrumbs([["Home", "/"], ["About", "/about"]])],
+    ogCard("about", "About"),
   );
 }
-import { aboutSchema, breadcrumbs } from "@/lib/seo.ts";
+import { aboutSchema, breadcrumbs, ogCard } from "@/lib/seo.ts";
 import { brandStyle, certifications, likes, pageMeta, positions, site } from "@/lib/site.ts";
 import { PositionItem } from "@/components/PositionItem.tsx";
 import { SectionHead } from "@/components/SectionHead.tsx";
@@ -27,6 +28,7 @@ export default function About() {
             src="/me.webp"
             data={{ src: "/me_about_cloud.webp", cols: 400, rows: 500, color: true }}
             alt={`Portrait of ${site.name}`}
+            sizes="(min-width: 1280px) 570px, (min-width: 768px) 46vw, 94vw"
             className="reveal reveal-2 photo print-shadow w-full aspect-[4/5]"
           />
           <div className="reveal reveal-3 md:sticky md:top-28">

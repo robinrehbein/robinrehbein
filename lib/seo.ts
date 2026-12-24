@@ -5,6 +5,9 @@ const PERSON = { "@id": `${site.url}/#person` };
 
 export const projectPath = (slug: string) => `/work/${slug}`;
 
+/** The social preview card of a page, written by scripts/images.mjs. */
+export const ogCard = (name: string, title: string) => ({ image: `/og/${name}.jpg`, alt: `${title} — ${site.name}` });
+
 export function breadcrumbs(trail: [name: string, path: string][]) {
   return {
     "@context": "https://schema.org",
@@ -22,7 +25,7 @@ export function projectSchema(p: Project) {
     "headline": p.summary,
     "description": p.description,
     "url": absoluteUrl(projectPath(p.slug)),
-    "sameAs": p.href,
+    ...(p.href ? { "sameAs": p.href } : {}),
     "keywords": p.tech.split(" · ").join(", "),
     "image": p.images.map(absoluteUrl),
     "creator": PERSON,
