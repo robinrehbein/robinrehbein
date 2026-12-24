@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { caseStudies } from "@/lib/caseStudies.ts";
 
 const box = "border-2 border-ink bg-paper-warm p-4 md:p-5";
@@ -31,10 +32,34 @@ function NoahArchitecture() {
   );
 }
 
+/** PocketPi's path from the devices to the agents: phone and watch go through the relay, the terminal is local. */
+function PocketPiArchitecture() {
+  return (
+    <figure className="mt-10">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <Box title="Phone" tech="Jetpack Compose" />
+        <Box title="Watch" tech="Wear OS" />
+        <Box title="Relay" tech="Forwards encrypted messages" className="col-span-2" />
+        <Box title="Terminal" tech="On the computer itself" className="col-span-2 md:col-span-1 md:col-start-3 md:row-start-1 md:row-span-2" />
+        <Box title="Hub" tech="TypeScript on Node: sessions, worktrees, approvals" className="col-span-2 md:col-span-3 print-shadow-green mb-3" />
+        <Box title="pi" tech="Driver" />
+        <Box title="Claude Code" tech="Driver" />
+        <Box title="Other agents" tech="Driver for the Agent Client Protocol" className="col-span-2 md:col-span-1" />
+      </div>
+      <figcaption className="font-serif italic mt-6">
+        From the pocket to the agent: the hub and the agents run on my own computer.
+      </figcaption>
+    </figure>
+  );
+}
+
+const diagrams: Record<string, () => ReactNode> = { noah: NoahArchitecture, pocketpi: PocketPiArchitecture };
+
 /** The longer story of a project, on its own page. Renders nothing for projects without one. */
 export function CaseStudy({ slug }: { slug: string }) {
   const study = caseStudies[slug];
   if (!study) return null;
+  const Diagram = diagrams[slug];
   return (
     <div className="shell">
       {study.sections.map((section) => (
@@ -52,7 +77,7 @@ export function CaseStudy({ slug }: { slug: string }) {
                 ))}
               </dl>
             )}
-            {section.diagram && <NoahArchitecture />}
+            {section.diagram && Diagram && <Diagram />}
           </div>
         </section>
       ))}

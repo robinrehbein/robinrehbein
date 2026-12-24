@@ -231,7 +231,7 @@ export const sideProjects: SideProject[] = [
     note: "Private repository",
     tagline: "Your coding agent's sessions, in your pocket.",
     description:
-      "A native Android remote for pi, the coding agent on my Mac. Pair by QR code, follow sessions and subagents live, reply with text, voice, photos or files, and get a push when the agent finishes or has a question. A Wear OS app brings it to the wrist; everything is end-to-end encrypted.",
+      "A native Android remote for the coding agents on my own computer, such as pi and Claude Code. Pair by QR code, follow sessions and subagents live, reply with text, voice, photos or files, and get a push when the agent finishes or has a question. A Wear OS app brings it to the wrist; everything is end-to-end encrypted.",
     tech: "Kotlin · Jetpack Compose · Wear OS",
     icon: "/lab_pocketpi.webp",
     images: ["/pocketpi_sessions.webp", "/pocketpi_chat.webp"],
