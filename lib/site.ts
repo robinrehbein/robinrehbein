@@ -84,7 +84,7 @@ export const projects: Project[] = [
     href: "https://join-noah.de",
     summary: "The shared account for groups without a legal form.",
     description:
-      "Banks usually only open an account in a group's name for registered associations. School classes, running groups and teams without statutes fall through the cracks, and their money ends up in one member's private account. Noah will give them, and clubs too, an account of their own, with an IBAN for the group and shared responsibility. The launch is planned for 2027. I co-founded Noah in 2026 together with Fabian and am building the product end-to-end: a Kotlin and Ktor backend, React Router for the web and admin apps, and native Android and iOS apps that share their domain logic and API contracts through Kotlin Multiplatform.",
+      "Banks usually only open an account in a group's name for registered associations. School classes, running groups and teams without statutes fall through the cracks, and their money ends up in one member's private account. Noah will give them, and clubs too, an account of their own, with an IBAN for the group and shared responsibility. The launch is planned for 2027. I co-founded Noah in 2026 together with Fabian and am building the product end-to-end: a Kotlin and Ktor backend, React Router for the website and the admin app, and native Android and iOS apps that share their domain logic and API contracts through Kotlin Multiplatform.",
     tech: "Kotlin · Ktor · React Router · Kotlin Multiplatform",
     images: [
       "/noah_landing_desktop.webp",

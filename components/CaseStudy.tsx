@@ -11,20 +11,21 @@ function Box(props: { title: string; tech: string; className?: string }) {
   );
 }
 
-/** Noah's layers: four clients, the core the two mobile apps share, and the backend below them all. */
+/** Noah's layers: the clients, the core the two mobile apps share, the contracts shared with the backend, and the backend. */
 function NoahArchitecture() {
   return (
     <figure className="mt-10">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Box title="Web app" tech="React Router" className="md:row-span-2" />
+        <Box title="Website" tech="React Router" className="md:row-span-3" />
         <Box title="Admin app" tech="React Router" className="md:row-span-2" />
         <Box title="Android" tech="Native UI" />
         <Box title="iOS" tech="Native UI" />
-        <Box title="Shared core" tech="Kotlin Multiplatform: domain logic, API contracts" className="col-span-2 md:col-start-3" />
+        <Box title="Shared core" tech="Kotlin Multiplatform: domain logic, API client" className="col-span-2 md:col-start-3" />
+        <Box title="API contracts" tech="Kotlin Multiplatform: types, validation" className="col-span-2 md:col-span-3 md:col-start-2" />
         <Box title="Backend" tech="Kotlin and Ktor" className="col-span-2 md:col-span-4 print-shadow-green" />
       </div>
       <figcaption className="font-serif italic mt-6">
-        Two native apps on one shared core, two web apps, one backend.
+        What launches first: two native apps on one shared core, and contracts they have in common with the backend.
       </figcaption>
     </figure>
   );
