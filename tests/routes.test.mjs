@@ -74,6 +74,12 @@ test('the about page keeps the portrait and shows the Noah founders', async () =
   assert.match(html, /src="\/me\.webp"/);
   assert.match(html, /<figure[^>]*>.*src="\/noah_founders\.webp".*<figcaption[^>]*>.*href="\/work\/noah".*<\/figure>/s);
 });
+test('project status is shown on the home, work and project pages', async () => {
+  for (const path of ['/', '/work', '/work/noah']) {
+    assert.match(await (await fetch(`${base}${path}`)).text(), /Launching 2027 · Waitlist open/, path);
+  }
+  assert.match(await (await fetch(`${base}/`)).text(), /Discontinued in 2026 · In dissolution/);
+});
 test('lab projects and their assets are served', async () => {
   const html = await (await fetch(`${base}/work`)).text();
   for (const title of ['Mephi the Daemon', 'Birdy', 'Mini Networks', 'PocketPi']) {
