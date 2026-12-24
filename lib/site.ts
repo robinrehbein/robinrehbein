@@ -80,11 +80,11 @@ export const projects: Project[] = [
     title: "Noah",
     role: "Co-founder · Product engineering",
     status: "Launching 2027 · Waitlist open",
-    excerpt: "A shared account for school classes, sports teams and clubs. I co-founded Noah and build its backend, web platform and native apps end-to-end.",
+    excerpt: "A shared account for school classes, sports teams and clubs. I co-founded Noah and am building its backend, web platform and native apps end-to-end.",
     href: "https://join-noah.de",
     summary: "The shared account for groups without a legal form.",
     description:
-      "Banks usually only open an account in a group's name for registered associations. Noah is the joint account for everyone else — school classes, sports teams and clubs: the money belongs to the group, not to one member who is personally liable. I co-founded Noah in 2026 together with Fabian and build the product end-to-end: a Kotlin and Ktor backend, React Router for the web and admin apps, and native Android and iOS apps that share their domain logic and API contracts through Kotlin Multiplatform.",
+      "Banks usually only open an account in a group's name for registered associations. School classes, running groups and teams without statutes fall through the cracks, and their money ends up in one member's private account. Noah will give them, and clubs too, an account of their own, with an IBAN for the group and shared responsibility. The launch is planned for 2027. I co-founded Noah in 2026 together with Fabian and am building the product end-to-end: a Kotlin and Ktor backend, React Router for the web and admin apps, and native Android and iOS apps that share their domain logic and API contracts through Kotlin Multiplatform.",
     tech: "Kotlin · Ktor · React Router · Kotlin Multiplatform",
     images: [
       "/noah_landing_desktop.webp",
@@ -102,9 +102,9 @@ export const projects: Project[] = [
     role: "Co-founder · Technical build",
     status: "Discontinued in 2026 · In dissolution",
     excerpt: "Personalized music posters, from a live preview to a premium print. I co-founded artwerk with two friends and focused on the technical build. We discontinued the business in 2026, and the company is being dissolved.",
-    summary: "Turn your favorite songs into personalized posters.",
+    summary: "Favorite songs, turned into personalized posters.",
     description:
-      "artwerk is a passion project I co-founded with two friends: turn a favorite song into a personalized poster, watch the live preview build in seconds, get it printed on premium paper in an environmentally friendly process. Built on Next.js with Medusa as the headless commerce backend. As a co-founder I leaned hardest into the technical build, but all three of us were hands-on across the whole thing — product, design, business, no strict lanes. We discontinued the business in 2026, and the company is being dissolved.",
+      "artwerk was a passion project I co-founded with two friends: customers turned a favorite song into a personalized poster, watched the live preview build in seconds and got it printed on premium paper in an environmentally friendly process. The shop was built on Next.js with Medusa as the headless commerce backend. As a co-founder I leaned hardest into the technical build, but all three of us were hands-on across the whole thing — product, design, business, no strict lanes. We discontinued the business in 2026, and the company is being dissolved.",
     tech: "Next.js · Medusa · TypeScript",
     images: [
       "/macbook_artwerk_landing_light.webp",
@@ -121,12 +121,12 @@ export const projects: Project[] = [
     brandText: "#a8457a",
     index: "03",
     title: "Kirchmaier & Staudacher",
-    role: "Design collaboration · Development",
-    excerpt: "A digital presence for a property developer. Design developed with the client; frontend and deployment built by me.",
+    role: "Design & development",
+    excerpt: "A digital presence for a property developer. I worked out the design with the client and built the frontend and deployment myself.",
     href: "https://www.kirchmaier-staudacher.de/",
     summary: "Digital presence for a property developer.",
     description:
-      "Kirchmaier & Staudacher is a property developer that builds and holds its own real estate. I built their digital presence solo, on Svelte — design worked out closely with the client, frontend and deployment entirely my own.",
+      "Kirchmaier & Staudacher is a property developer that builds and holds its own real estate. I was the only developer on their website: I worked out the design closely with the client and built the frontend, on Svelte, and the deployment myself.",
     tech: "Svelte · TypeScript",
     images: [
       "/macbook_kirchmaier_landing_1.webp",
@@ -348,7 +348,7 @@ export const positions: Position[] = [
     brandColor: "#00ffc2",
     brandText: "#00805f",
     description:
-      "Neosfer is a subsidiary of Commerzbank AG and deals with innovative technologies of the future. I built web platforms that create impact, among them projects around impact-festival.earth.",
+      "Neosfer is the innovation unit of Commerzbank AG. I built web platforms that create impact, among them projects around impact-festival.earth.",
   },
   {
     role: "Senior Consultant",
