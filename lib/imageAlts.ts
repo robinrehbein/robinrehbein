@@ -20,6 +20,7 @@ const imageAlts: Record<string, string> = {
   "/macbook_kirchmaier_landing_1.webp": "The Kirchmaier & Staudacher home page on a laptop, with a photo of a building",
   "/macbook_kirchmaier_landing_2.webp": "The Kirchmaier & Staudacher about page on a laptop",
   "/macbook_kirchmaier_landing_3.webp": "A building photo opened on the Kirchmaier & Staudacher website on a laptop",
+  "/me_coast.webp": "Robin Rehbein seen from behind, walking a dachshund along a grassy path above the sea",
   "/mephi_title.webp": "Mephi the Daemon title screen in pixel art, with the grinning devil next to the play button",
   "/mephi_trap.webp": "A Mephi the Daemon level: spikes on the floor while the devil comments “Nice floor, right? Very pointy.”",
   "/mininetworks_town.webp": "Mini Networks in 1998: an isometric town whose computers are wired with ISDN and DSL cables",
