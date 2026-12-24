@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { sizeOf } from "@/lib/imageSizes.ts";
+import { sizeOf, srcSetOf } from "@/lib/imageSizes.ts";
 import { type CloudData, createPointCloud, type PointCloud } from "@/lib/pointCloud.ts";
 
-export function CloudPortrait(props: { src: string; data: CloudData; alt: string; priority?: boolean; className?: string }) {
+export function CloudPortrait(props: { src: string; data: CloudData; alt: string; priority?: boolean; sizes: string; className?: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
@@ -37,8 +37,10 @@ export function CloudPortrait(props: { src: string; data: CloudData; alt: string
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full" />
       <img
         ref={photoRef}
-        src={props.src}
         {...sizeOf(props.src)}
+        srcSet={srcSetOf(props.src)}
+        sizes={props.sizes}
+        src={props.src}
         alt={props.alt}
         fetchPriority={props.priority ? "high" : undefined}
         className="cloud-fx-photo absolute inset-0 size-full object-cover object-top"

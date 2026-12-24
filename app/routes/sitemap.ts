@@ -1,4 +1,5 @@
 import { absoluteUrl, projects, sideProjects, site } from "@/lib/site.ts";
+import { altOf } from "@/lib/imageAlts.ts";
 import { projectPath } from "@/lib/seo.ts";
 
 // The indexable pages: home, work, about and one page per project and lab app. Imprint and privacy are noindex and stay out.
@@ -9,7 +10,7 @@ const PAGES: Entry[] = [
   { path: "/", priority: "1.0", images: [{ src: "/me_square.webp", title: `Portrait of ${site.name}` }] },
   { path: "/work", priority: "0.9" },
   { path: "/about", priority: "0.8", images: [{ src: "/me.webp", title: `Portrait of ${site.name}` }] },
-  ...projects.map((p) => ({ path: projectPath(p.slug), priority: "0.8", images: p.images.map((src) => ({ src, title: `${p.title} screenshot` })) })),
+  ...projects.map((p) => ({ path: projectPath(p.slug), priority: "0.8", images: p.images.map((src) => ({ src, title: altOf(src, `${p.title} screenshot`) })) })),
   ...sideProjects.map((p) => ({ path: projectPath(p.slug), priority: "0.7", images: [p.icon, ...(p.images ?? [])].map((src) => ({ src, title: `${p.title} screenshot` })) })),
 ];
 

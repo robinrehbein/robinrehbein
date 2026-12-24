@@ -17,7 +17,9 @@ app.use((req,res,next)=>{
   next();
 });
 app.use("/assets",express.static("build/client/assets",{immutable:true,maxAge:"1y"}));
-app.use(express.static("build/client",{index:false}));
+app.use("/fonts",express.static("build/client/fonts",{immutable:true,maxAge:"1y"}));  // a changed font needs a new file name
+// Images keep their URL when they are replaced, so browsers check back after a day.
+app.use(express.static("build/client",{index:false,setHeaders:(res,path)=>{if(/\.(webp|jpg|ico)$/.test(path))res.set("Cache-Control","public, max-age=86400, stale-while-revalidate=604800");}}));
 app.use(createRequestHandler({build:()=>import("../build/server/index.js"),mode:"production"}));
 const server=app.listen(Number(process.env.PORT??8000),"0.0.0.0",()=>console.log("Production server ready"));
 process.on("SIGTERM",()=>server.close());

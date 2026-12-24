@@ -1,5 +1,5 @@
 import { absoluteUrl, pageMeta, projects, sideProjects, site, snippet } from "@/lib/site.ts";
-import { breadcrumbs, labSchema, projectPath, projectSchema } from "@/lib/seo.ts";
+import { breadcrumbs, labSchema, ogCard, projectPath, projectSchema } from "@/lib/seo.ts";
 import { ProjectBody } from "@/components/ProjectBody.tsx";
 import { LabCard } from "@/components/LabCard.tsx";
 import NotFound from "./_404.tsx";
@@ -25,13 +25,13 @@ export function meta({ loaderData }: { loaderData?: { slug: string } }) {
     return pageMeta(projectPath(p.slug), `${p.title} — ${p.role} | ${site.name}`, snippet(`${p.excerpt} ${p.tech.split(" · ").join(", ")}.`), [
       projectSchema(p),
       breadcrumbs([["Home", "/"], ["Work", "/work"], [p.title, projectPath(p.slug)]]),
-    ]);
+    ], ogCard(p.slug, p.title));
   }
   const l = found.lab!;
   return pageMeta(projectPath(l.slug), `${l.title} — ${l.tagline} | ${site.name}`, snippet(`${l.tagline} ${l.description}`), [
     labSchema(l),
     breadcrumbs([["Home", "/"], ["Work", "/work"], ["From the lab", "/work#lab"], [l.title, projectPath(l.slug)]]),
-  ]);
+  ], ogCard(l.slug, l.title));
 }
 
 export default function WorkDetail({ loaderData }: { loaderData: { slug: string } }) {

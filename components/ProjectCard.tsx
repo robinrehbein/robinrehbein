@@ -1,6 +1,14 @@
 import { brandStyle, type Project } from "@/lib/site.ts";
-import { sizeOf } from "@/lib/imageSizes.ts";
+import { projectPath } from "@/lib/seo.ts";
+import { altOf } from "@/lib/imageAlts.ts";
+import { coverScale, sizeOf, srcSetOf } from "@/lib/imageSizes.ts";
 import { TechLine } from "@/components/TechLine.tsx";
+
+/** sizes for an object-cover image: its box width per breakpoint, scaled up when the crop hides its sides. */
+function coverSizes(src: string, ratio: number, [px, vw, mobileVw]: [number, number, number]) {
+  const k = coverScale(src, ratio);
+  return `(min-width: 1280px) ${Math.round(px * k)}px, (min-width: 768px) ${Math.round(vw * k)}vw, ${Math.round(mobileVw * k)}vw`;
+}
 
 export function ProjectCard(props: { project: Project; flip?: boolean }) {
   const { project, flip } = props;
@@ -12,7 +20,9 @@ export function ProjectCard(props: { project: Project; flip?: boolean }) {
           <img
             src={project.images[0]}
             {...sizeOf(project.images[0])}
-            alt={`${project.title} — desktop view`}
+            srcSet={srcSetOf(project.images[0])}
+            sizes={coverSizes(project.images[0], 4 / 3, [504, 40, 80])}
+            alt={altOf(project.images[0], `${project.title} — desktop view`)}
             loading="lazy"
             className="photo print-shadow w-[88%] aspect-[4/3] object-cover object-top bg-paper-warm"
           />
@@ -21,7 +31,9 @@ export function ProjectCard(props: { project: Project; flip?: boolean }) {
           <img
             src={project.images[1]}
             {...sizeOf(project.images[1])}
-            alt={`${project.title} — mobile view`}
+            srcSet={srcSetOf(project.images[1])}
+            sizes={coverSizes(project.images[1], 9 / 16, [195, 16, 31])}
+            alt={altOf(project.images[1], `${project.title} — mobile view`)}
             loading="lazy"
             className="photo print-shadow-green absolute -bottom-8 right-0 w-[34%] aspect-[9/16] object-cover object-top bg-paper-warm rotate-2"
           />
@@ -39,12 +51,14 @@ export function ProjectCard(props: { project: Project; flip?: boolean }) {
         <TechLine tech={project.tech} className="mb-4" />
         <p className="mb-8 max-w-prose">{project.excerpt}</p>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <a href={`/work#${project.slug}`} className="eyebrow link-wavy link-wavy-brand" style={brand}>
+          <a href={projectPath(project.slug)} className="eyebrow link-wavy link-wavy-brand" style={brand}>
             Explore project →
           </a>
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy link-wavy-brand" style={brand}>
-            Visit site ↗
-          </a>
+          {project.href && (
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy link-wavy-brand" style={brand}>
+              Visit site ↗
+            </a>
+          )}
         </div>
       </div>
     </article>

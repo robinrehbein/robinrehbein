@@ -8,15 +8,19 @@ export function PositionItem(props: { position: Position }) {
       <div>
         <p className="font-serif text-lg">
           <strong className="font-semibold">{p.role}</strong> at{" "}
-          <a
-            href={p.companyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-wavy link-wavy-brand font-medium"
-            style={brandStyle(p.brandColor, p.brandText, p.brandDark)}
-          >
-            {p.company}
-          </a>
+          {p.companyUrl
+            ? (
+              <a
+                href={p.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-wavy link-wavy-brand font-medium"
+                style={brandStyle(p.brandColor, p.brandText, p.brandDark)}
+              >
+                {p.company}
+              </a>
+            )
+            : <span className="font-medium">{p.company}</span>}
         </p>
         <details className="expander mt-2" open={p.current}>
           <summary>Details</summary>

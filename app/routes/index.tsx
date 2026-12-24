@@ -6,7 +6,7 @@ export function meta() {
     [homeSchema()],
   );
 }
-import { homeSchema } from "@/lib/seo.ts";
+import { homeSchema, projectPath } from "@/lib/seo.ts";
 import { brandStyle, likes, pageMeta, positions, projects, sideProjects, site } from "@/lib/site.ts";
 import { ProjectCard } from "@/components/ProjectCard.tsx";
 import { PositionItem } from "@/components/PositionItem.tsx";
@@ -88,6 +88,7 @@ export default function Home() {
             data={{ src: "/me_cloud.webp", cols: 400, rows: 400, color: true }}
             alt={`Portrait of ${site.name}`}
             priority
+            sizes="(min-width: 1280px) 480px, (min-width: 768px) 38vw, 94vw"
             className="reveal reveal-4 photo print-shadow w-full md:w-2/5 aspect-square"
           />
         </div>
@@ -161,10 +162,7 @@ export default function Home() {
             {sideProjects.filter((sp) => sp.featured).map((sp) => (
               <a
                 key={sp.title}
-                href={sp.href ?? `/work#${sp.slug}`}
-                {...(sp.href
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                href={projectPath(sp.slug)}
                 data-scroll-reveal
                 className="group relative border-2 border-ink bg-paper-warm p-6 print-shadow-green transition-transform hover:-translate-y-1"
               >
@@ -181,7 +179,7 @@ export default function Home() {
                 </h4>
                 <p className="font-serif italic text-green mb-4">{sp.tagline}</p>
                 <span className="eyebrow link-wavy">
-                  {sp.href ? "GitHub ↗" : "Details →"}
+                  Details →
                 </span>
               </a>
             ))}

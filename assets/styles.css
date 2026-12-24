@@ -79,7 +79,7 @@
 
 @font-face {
   font-family: "Anaheim";
-  src: url("/fonts/Anaheim-Regular.ttf") format("truetype");
+  src: url("/fonts/Anaheim-Regular.woff2") format("woff2"), url("/fonts/Anaheim-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -87,7 +87,7 @@
 
 @font-face {
   font-family: "Anaheim";
-  src: url("/fonts/Anaheim-SemiBold.ttf") format("truetype");
+  src: url("/fonts/Anaheim-SemiBold.woff2") format("woff2"), url("/fonts/Anaheim-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -423,7 +423,7 @@ footer :where(a, button):focus-visible { outline-color: var(--color-mustard); }
 button { font: inherit; cursor: pointer; }
 button:disabled, button[aria-disabled="true"] { cursor: default; opacity: .35; }
 .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
-.nav-link[aria-current="page"]::after {
+.nav-link[aria-current]::after {
   content: ""; position: absolute; left: 0; right: .22em; bottom: 5px;
   height: 2px; background: var(--color-green);
 }

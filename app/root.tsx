@@ -4,7 +4,8 @@ import { Nav } from "@/components/Nav.tsx";
 import { Footer } from "@/components/Footer.tsx";
 import "../assets/styles.css";
 import { positions, site } from "@/lib/site.ts";
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { NonceContext } from "@/lib/nonce.ts";
 
 // Who the site is about, for search engines and AI assistants: the person, their current employers and the site itself.
 const personSchema = {
@@ -38,6 +39,7 @@ const websiteSchema = {
 
 export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
+  const nonce = useContext(NonceContext);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -48,15 +50,15 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
         <meta name="color-scheme" content="light dark" />
         {/* Applies the saved colour theme, or the system's, before first paint (see ThemeToggle). */}
-        <script dangerouslySetInnerHTML={{ __html: "var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'" }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'" }} />
         {/* Arms the portrait point clouds before first paint, so the photo doesn't flash before the intro. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx-on')}catch(e){}" }} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "try{if(window.WebGLRenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx-on')}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, websiteSchema]) }} />
         <Meta /><Links />
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <Nav currentPath={location.pathname} /><main id="main-content" tabIndex={-1}>{children}</main><Footer /><ScrollReveals /><ScrollRestoration /><Scripts />
+        <Nav currentPath={location.pathname} /><main id="main-content" tabIndex={-1}>{children}</main><Footer /><ScrollReveals /><ScrollRestoration nonce={nonce} /><Scripts nonce={nonce} />
       </body>
     </html>
   );

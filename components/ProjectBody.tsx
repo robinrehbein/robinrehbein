@@ -14,9 +14,11 @@ export function ProjectBody({ project, detailHref }: { project: Project; detailH
           <TechLine tech={project.tech} className="mb-3" />
           <p className="max-w-prose mb-6">{project.description}</p>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy link-wavy-brand" style={brand}>
-              Visit site ↗
-            </a>
+            {project.href && (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className="eyebrow link-wavy link-wavy-brand" style={brand}>
+                Visit site ↗
+              </a>
+            )}
             {detailHref && (
               <a href={detailHref} className="eyebrow link-wavy" aria-label={`${project.title} project page`}>
                 Project page →

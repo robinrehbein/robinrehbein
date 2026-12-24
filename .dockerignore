@@ -10,4 +10,6 @@ tests/
 .ai/
 .claude/
 .codex/
+.kilocode/
+.kilo/
 .idea/
