@@ -73,6 +73,13 @@ test('the about page keeps the portrait and shows the Noah founders', async () =
   const html = await (await fetch(`${base}/about`)).text();
   assert.match(html, /src="\/me\.webp"/);
   assert.match(html, /<figure[^>]*>.*src="\/noah_founders\.webp".*<figcaption[^>]*>.*href="\/work\/noah".*<\/figure>/s);
+  assert.equal((await fetch(`${base}/noah_founders_cloud.webp`)).status, 200);
+});
+test('project status is shown on the home, work and project pages', async () => {
+  for (const path of ['/', '/work', '/work/noah']) {
+    assert.match(await (await fetch(`${base}${path}`)).text(), /Launching 2027 · Waitlist open/, path);
+  }
+  assert.match(await (await fetch(`${base}/`)).text(), /Discontinued in 2026 · In dissolution/);
 });
 test('lab projects and their assets are served', async () => {
   const html = await (await fetch(`${base}/work`)).text();

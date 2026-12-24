@@ -79,6 +79,7 @@ export const projects: Project[] = [
     index: "01",
     title: "Noah",
     role: "Co-founder · Product engineering",
+    status: "Launching 2027 · Waitlist open",
     excerpt: "A shared account for school classes, sports teams and clubs. I co-founded Noah and build its backend, web platform and native apps end-to-end.",
     href: "https://join-noah.de",
     summary: "The shared account for groups without a legal form.",

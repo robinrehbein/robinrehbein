@@ -47,7 +47,7 @@ export function ProjectCard(props: { project: Project; flip?: boolean }) {
         <p className="font-serif italic text-lg text-green mb-5">
           {project.summary}
         </p>
-        <p className="project-role mb-4">{project.role}</p>
+        <p className="project-role mb-4">{project.role}{project.status && <span className="block mt-1">{project.status}</span>}</p>
         <TechLine tech={project.tech} className="mb-4" />
         <p className="mb-8 max-w-prose">{project.excerpt}</p>
         <div className="flex flex-wrap gap-x-8 gap-y-3">
