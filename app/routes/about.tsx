@@ -7,11 +7,15 @@ export function meta() {
     ogCard("about", "About"),
   );
 }
+import { altOf } from "@/lib/imageAlts.ts";
+import { sizeOf, srcSetOf } from "@/lib/imageSizes.ts";
 import { aboutSchema, breadcrumbs, ogCard } from "@/lib/seo.ts";
 import { brandStyle, certifications, likes, pageMeta, positions, site } from "@/lib/site.ts";
 import { PositionItem } from "@/components/PositionItem.tsx";
 import { SectionHead } from "@/components/SectionHead.tsx";
 import { CloudPortrait } from "@/components/CloudPortrait.tsx";
+
+const foundersPhoto = "/noah_founders.webp";
 
 export default function About() {
   const current = positions.filter((p) => p.current);
@@ -66,6 +70,23 @@ export default function About() {
             </ul>
           </div>
         </div>
+
+        <figure className="mt-16 md:mt-24">
+          <img
+            {...sizeOf(foundersPhoto)}
+            src={foundersPhoto}
+            srcSet={srcSetOf(foundersPhoto)}
+            sizes="(min-width: 1280px) 1200px, 94vw"
+            alt={altOf(foundersPhoto, "Noah's founders Fabian and Robin")}
+            loading="lazy"
+            decoding="async"
+            className="photo print-shadow w-full h-auto"
+          />
+          <figcaption className="font-serif italic font-medium text-lg mt-6">
+            Fabian & me, founders of{" "}
+            <a href="/work/noah" className="link-wavy">Noah</a>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="shell py-16 md:py-28 border-t-2 border-ink">

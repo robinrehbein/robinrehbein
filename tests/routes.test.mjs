@@ -69,6 +69,11 @@ test('unsupported page POST preserves the portfolio error document', async () =>
   assert.match(html, /href="\/privacy"/);
   assert.doesNotMatch(html, /Unexpected Application Error|\.tsx:\d+|stack trace/i);
 });
+test('the about page keeps the portrait and shows the Noah founders', async () => {
+  const html = await (await fetch(`${base}/about`)).text();
+  assert.match(html, /src="\/me\.webp"/);
+  assert.match(html, /<figure[^>]*>.*src="\/noah_founders\.webp".*<figcaption[^>]*>.*href="\/work\/noah".*<\/figure>/s);
+});
 test('lab projects and their assets are served', async () => {
   const html = await (await fetch(`${base}/work`)).text();
   for (const title of ['Mephi the Daemon', 'Birdy', 'Mini Networks', 'PocketPi']) {
