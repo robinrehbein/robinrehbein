@@ -10,6 +10,8 @@ import { projects, sideProjects } from "../lib/site.ts";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = new URL("../static", import.meta.url).pathname;
 const MIME = { webp: "image/webp", woff2: "font/woff2" };
+// Fine texture (grass, water) makes a file large without looking better; such photos get a lower quality.
+const QUALITY = { "/me_coast.webp": 0.62 };
 const dataUrl = async (path) => `data:${MIME[path.split(".").pop()]};base64,${(await readFile(root + path)).toString("base64")}`;
 async function save(path, bytes) {
   await mkdir(dirname(root + path), { recursive: true });
@@ -22,7 +24,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [src, [width, height]] of Object.entries(imageSizes)) {
   if (!src.endsWith(".webp")) continue;
   for (const w of variantWidths(width)) {
-    const out = await page.evaluate(async ({ url, w, h }) => {
+    const out = await page.evaluate(async ({ url, w, h, quality }) => {
       const img = new Image();
       img.src = url;
       await img.decode();
@@ -30,8 +32,8 @@ for (const [src, [width, height]] of Object.entries(imageSizes)) {
       const ctx = canvas.getContext("2d");
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, w, h);
-      return canvas.toDataURL("image/webp", 0.82).split(",")[1];
-    }, { url: await dataUrl(src), w, h: Math.round(height * w / width) });
+      return canvas.toDataURL("image/webp", quality).split(",")[1];
+    }, { url: await dataUrl(src), w, h: Math.round(height * w / width), quality: QUALITY[src] ?? 0.82 });
     await save(`/img/${w}${src}`, Buffer.from(out, "base64"));
   }
 }

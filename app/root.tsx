@@ -17,7 +17,7 @@ const personSchema = {
   "description": `${site.role} based in ${site.location}, turning people's ideas into code since ${site.codingSince}.`,
   "url": site.url,
   "worksFor": positions.filter((p) => p.current).map((p) => ({ "@type": "Organization", "name": p.company, "url": p.companyUrl })),
-  "knowsAbout": ["Software architecture", "Web development", "Kotlin", "Kotlin Multiplatform", "React", "React Router", "TypeScript", "AI-assisted engineering"],
+  "knowsAbout": ["Software architecture", "Web development", "Kotlin", "Kotlin Multiplatform", "React", "React Router", "TypeScript", "AI-assisted engineering", "AI agents"],
   "email": `mailto:${site.email}`,
   "image": `${site.url}/me_square.webp`,
   "address": {
