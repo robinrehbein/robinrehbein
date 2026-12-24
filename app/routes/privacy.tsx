@@ -6,7 +6,7 @@ export default function Privacy() {
     <>
       <section lang="de" className="legal-page shell max-w-3xl pt-10 md:pt-16 pb-16 md:pb-24">
         <p className="eyebrow text-mustard-deep mb-4">Legal</p>
-        <h1 className="display font-medium text-[clamp(2.5rem,8vw,6rem)] mb-4">
+        <h1 className="display font-medium text-[clamp(min(2.5rem,12vw),8vw,6rem)] mb-4">
           Datenschutz.
         </h1>
         <p className="eyebrow text-green mb-12">Stand: 7. Dezember 2026</p>

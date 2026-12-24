@@ -2,7 +2,7 @@ export function meta() {
   return pageMeta(
     "/work",
     `Work — ${site.name}: Projects, Apps & Open Source`,
-    `Projects ${site.name} has designed, built or co-founded — Noah, artwerk studios, Kirchmaier & Staudacher and more — plus lab apps and open-source side projects like Trailscape, PocketPi and Birdy.`,
+    `Projects ${site.name} has designed, built or co-founded, like Noah and artwerk studios, plus lab apps and open source like Trailscape and PocketPi.`,
     [workSchema(), breadcrumbs([["Home", "/"], ["Work", "/work"]])],
     ogCard("work", "Work"),
   );

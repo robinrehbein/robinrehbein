@@ -12,7 +12,7 @@ export function Nav(props: { currentPath?: string }) {
           <Logo className="size-[1.6em]" />
           <span className="sr-only md:not-sr-only">Robin&nbsp;Rehbein.</span>
         </a>
-        <nav className="flex items-center gap-4 md:gap-8">
+        <nav className="flex items-center gap-4 max-[359px]:gap-2 md:gap-8">
           <a
             href="/"
             aria-current={isActive("/")}
