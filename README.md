@@ -14,7 +14,7 @@ Software Engineer & Web Architect in Stuttgart, Germany.
 |---|---|---|---|
 | **Noah** | Co-founder · Product engineering | Kotlin · Ktor · React Router · KMP | [robinrehbein.de/work/noah](https://robinrehbein.de/work/noah) |
 | **artwerk studios** | Co-founder · Technical build | Next.js · Medusa · TypeScript | [robinrehbein.de/work/artwerk](https://robinrehbein.de/work/artwerk) |
-| **Kirchmaier & Staudacher** | Design collaboration · Development | Svelte · TypeScript | [robinrehbein.de/work/kirchmaier](https://robinrehbein.de/work/kirchmaier) |
+| **Kirchmaier & Staudacher** | Design & development | Svelte · TypeScript | [robinrehbein.de/work/kirchmaier](https://robinrehbein.de/work/kirchmaier) |
 | **A&O Hotline** | Design & development | Next.js · Medusa · Stripe | [robinrehbein.de/work/aundohotline](https://robinrehbein.de/work/aundohotline) |
 | **Anahita Rehbein** | Design & development | React Router · Express · Tailwind CSS | [robinrehbein.de/work/anahitarehbein](https://robinrehbein.de/work/anahitarehbein) |
 
@@ -29,7 +29,7 @@ Software Engineer & Web Architect in Stuttgart, Germany.
 - **[Mini Networks](https://github.com/robinrehbein/mini-networks)** ([case study](https://robinrehbein.de/work/mini-networks)) — Isometric network-routing strategy game from ISDN to fiber (`Kotlin · OpenGL ES · Android`)
 - **[Birdy](https://github.com/robinrehbein/birdy)** ([case study](https://robinrehbein.de/work/birdy)) — One-finger 3D low-poly arcade flyer (`Kotlin Multiplatform · Compose · OpenGL ES`)
 - **[PocketPi](https://robinrehbein.de/work/pocketpi)** *(private repository)* — Native Android and Wear OS remote client for coding agent sessions with end-to-end encryption (`Kotlin · Jetpack Compose · Wear OS`)
-- **[Junie Extensions](https://github.com/robinrehbein/junie-extensions)** ([overview](https://robinrehbein.de/work#lab)) — Extension marketplace for JetBrains Junie CLI with subagents, cross-session memory, and MCP workflows (`TypeScript`)
+- **[Junie Extensions](https://github.com/robinrehbein/junie-extensions)** — Extension marketplace for JetBrains Junie CLI with subagents, cross-session memory, and MCP workflows (`TypeScript`)
 
 ---
 

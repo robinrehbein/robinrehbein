@@ -23,8 +23,8 @@ export default function Work() {
         </h1>
         <p className="reveal reveal-2 serif-lede max-w-xl">
           A selection of projects I have designed, built, or co-founded — from
-          shared group accounts at Noah and online shops to digital presences
-          for the construction industry.
+          shared group accounts at Noah and online shops to websites for a
+          property developer and a podcast.
         </p>
         <nav aria-label="Project index" className="project-index mt-10">
           {projects.map(p => <a key={p.slug} href={`#${p.slug}`} className="eyebrow link-wavy link-wavy-brand" style={brandStyle(p.brandColor, p.brandText, p.brandDark)}>{p.title}</a>)}
