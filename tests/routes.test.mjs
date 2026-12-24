@@ -81,6 +81,12 @@ test('project status is shown on the home, work and project pages', async () => 
   }
   assert.match(await (await fetch(`${base}/`)).text(), /Discontinued in 2026 · In dissolution/);
 });
+test('Noah has a case study on its own page only', async () => {
+  const text = async (path) => (await fetch(`${base}${path}`)).text();
+  assert.match(await text('/work/noah'), /The hard parts\..*Three platforms/s);
+  assert.match(await text('/llms-full.txt'), /#### The hard parts\./);
+  assert.doesNotMatch(await text('/work/artwerk'), /The hard parts/);
+});
 test('lab projects and their assets are served', async () => {
   const html = await (await fetch(`${base}/work`)).text();
   for (const title of ['Mephi the Daemon', 'Birdy', 'Mini Networks', 'PocketPi']) {
