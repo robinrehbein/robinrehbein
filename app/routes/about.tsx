@@ -28,9 +28,9 @@ export default function About() {
 
         <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
           <CloudPortrait
-            src="/me.webp"
-            data={{ src: "/me_about_cloud.webp", cols: 400, rows: 500, color: true }}
-            alt={`Portrait of ${site.name}`}
+            src="/me_coast.webp"
+            data={{ src: "/me_coast_cloud.webp", cols: 400, rows: 500, color: true }}
+            alt={altOf("/me_coast.webp", site.name)}
             sizes="(min-width: 1280px) 570px, (min-width: 768px) 46vw, 94vw"
             className="reveal reveal-2 photo print-shadow w-full aspect-[4/5]"
           />

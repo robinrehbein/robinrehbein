@@ -38,7 +38,7 @@ for (const [src, [width, height]] of Object.entries(imageSizes)) {
 
 const cards = [
   { name: "work", title: "Work.", line: "Projects, apps & open source", image: projects[0].images[0] },
-  { name: "about", title: "About me.", line: "Software engineer in Stuttgart", image: "/me.webp" },
+  { name: "about", title: "About me.", line: "Software engineer in Stuttgart", image: "/me_square.webp" },
   ...projects.map((p) => ({ name: p.slug, title: p.title, line: p.summary, image: p.images[0] })),
   ...sideProjects.map((p) => ({ name: p.slug, title: p.title, line: p.tagline, image: p.images?.[0] ?? p.icon })),
 ];
