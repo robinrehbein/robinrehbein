@@ -180,7 +180,7 @@ export default function Home() {
                 </h4>
                 <p className="font-serif italic text-green mb-4">{sp.tagline}</p>
                 <span className="eyebrow link-wavy">
-                  Details →
+                  {sp.caseStudy ? "Read the case study →" : "Details →"}
                 </span>
               </a>
             ))}

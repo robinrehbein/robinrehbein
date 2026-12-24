@@ -33,8 +33,8 @@ export function LabCard({ project: sp, detailHref, asHeading = "h3" }: { project
           )
           : <p className="eyebrow text-green">{sp.note}</p>}
         {detailHref && (
-          <a href={detailHref} className="eyebrow link-wavy" aria-label={`${sp.title} project page`}>
-            Project page →
+          <a href={detailHref} className="eyebrow link-wavy" aria-label={sp.caseStudy ? `Read the case study: ${sp.title}` : `${sp.title} project page`}>
+            {sp.caseStudy ? "Read the case study →" : "Project page →"}
           </a>
         )}
       </div>
