@@ -1,6 +1,7 @@
 import { absoluteUrl, pageMeta, projects, sideProjects, site, snippet } from "@/lib/site.ts";
 import { breadcrumbs, labSchema, ogCard, projectPath, projectSchema } from "@/lib/seo.ts";
 import { ProjectBody } from "@/components/ProjectBody.tsx";
+import { CaseStudy } from "@/components/CaseStudy.tsx";
 import { LabCard } from "@/components/LabCard.tsx";
 import NotFound from "./_404.tsx";
 
@@ -56,6 +57,7 @@ export default function WorkDetail({ loaderData }: { loaderData: { slug: string 
             </div>
           )}
       </section>
+      <CaseStudy slug={loaderData.slug} />
       <section className="shell py-16 md:py-24 border-t-2 border-ink">
         <h2 className="display text-[clamp(1.8rem,4vw,3rem)] font-medium mb-8">More work.</h2>
         <ul className="project-index" aria-label="More projects">

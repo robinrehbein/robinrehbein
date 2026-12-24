@@ -340,7 +340,7 @@ export const positions: Position[] = [
       "Co-founded artwerk with two friends — an online shop where customers personalized posters from their favorite songs, built on Next.js with Medusa as the commerce backend. I leaned hardest into the technical build, but all three of us stayed hands-on across product, design and business. We discontinued the business in 2026, and the company is being dissolved.",
   },
   {
-    role: "Senior Developer",
+    role: "Head of Development & Tech Lead",
     company: "Neosfer",
     companyUrl: "https://neosfer.de",
     period: "11/2022 — 12/2025",
@@ -348,7 +348,7 @@ export const positions: Position[] = [
     brandColor: "#00ffc2",
     brandText: "#00805f",
     description:
-      "Neosfer is the innovation unit of Commerzbank AG. I built web platforms that create impact, among them projects around impact-festival.earth.",
+      "Neosfer is the innovation unit of Commerzbank AG. As Head of Development I led the development team, and as tech lead I was responsible for architecture and technical decisions. We built the event platform for the Impact Festival (impact-festival.earth) and prototypes for new business ideas.",
   },
   {
     role: "Senior Consultant",
@@ -369,7 +369,7 @@ export const positions: Position[] = [
     current: false,
     brandColor: "#e20074",
     description:
-      "At Deutsche Telekom I planned and built network solutions for large customers, focusing on LAN and WLAN with Cisco and Meraki. At T-Systems International I contributed to a digital-twin concept, built an anomaly detection system using SVM and neural network techniques, and created and evaluated architecture prototypes for PLM software in C#.",
+      "I started in a dual study program, combining my degree with work at Deutsche Telekom until 2018, and stayed on as an IT architect. At Deutsche Telekom I planned and built network solutions for large customers, focusing on LAN and WLAN with Cisco and Meraki. At T-Systems International I contributed to a digital-twin concept, built an anomaly detection system using SVM and neural network techniques, and created and evaluated architecture prototypes for PLM software in C#.",
   },
 ];
 

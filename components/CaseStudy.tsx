@@ -1,0 +1,60 @@
+import { caseStudies } from "@/lib/caseStudies.ts";
+
+const box = "border-2 border-ink bg-paper-warm p-4 md:p-5";
+
+function Box(props: { title: string; tech: string; className?: string }) {
+  return (
+    <div className={`${box} ${props.className ?? ""}`}>
+      <p className="display text-lg md:text-xl font-semibold mb-2">{props.title}</p>
+      <p className="font-serif italic text-green">{props.tech}</p>
+    </div>
+  );
+}
+
+/** Noah's layers: four clients, the core the two mobile apps share, and the backend below them all. */
+function NoahArchitecture() {
+  return (
+    <figure className="mt-10">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <Box title="Web app" tech="React Router" className="md:row-span-2" />
+        <Box title="Admin app" tech="React Router" className="md:row-span-2" />
+        <Box title="Android" tech="Native UI" />
+        <Box title="iOS" tech="Native UI" />
+        <Box title="Shared core" tech="Kotlin Multiplatform: domain logic, API contracts" className="col-span-2 md:col-start-3" />
+        <Box title="Backend" tech="Kotlin and Ktor" className="col-span-2 md:col-span-4 print-shadow-green" />
+      </div>
+      <figcaption className="font-serif italic mt-6">
+        Two native apps on one shared core, two web apps, one backend.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The longer story of a project, on its own page. Renders nothing for projects without one. */
+export function CaseStudy({ slug }: { slug: string }) {
+  const study = caseStudies[slug];
+  if (!study) return null;
+  return (
+    <div className="shell">
+      {study.sections.map((section) => (
+        <section key={section.title} data-scroll-reveal className="grid md:grid-cols-[1fr_2fr] gap-6 md:gap-16 py-12 md:py-16 border-t-2 border-ink">
+          <h2 className="display text-[clamp(1.6rem,3vw,2.4rem)] font-medium">{section.title}</h2>
+          <div>
+            {section.text.map((p) => <p key={p} className="max-w-prose mb-4 last:mb-0">{p}</p>)}
+            {section.points && (
+              <dl className={`max-w-prose ${section.text.length ? "mt-8" : ""}`}>
+                {section.points.map((point) => (
+                  <div key={point.title} className="border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0">
+                    <dt className="font-serif text-lg font-semibold mb-1">{point.title}</dt>
+                    <dd>{point.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {section.diagram && <NoahArchitecture />}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
