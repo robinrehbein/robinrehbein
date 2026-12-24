@@ -18,6 +18,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "The architecture.",
         text: [
           "Kotlin runs from the backend to the phones. The Android and iOS apps have native interfaces on top of one shared Kotlin Multiplatform core, which holds the domain logic and the API client. Below it sit the API contracts, written once in Kotlin and compiled into both the backend and the apps. The website and the internal admin app are built with React Router.",
+          "Noah launches on Android and iOS first. A web app for the group account, separate from the website, exists as a prototype and will follow later.",
         ],
         diagram: true,
       },

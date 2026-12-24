@@ -84,6 +84,7 @@ test('project status is shown on the home, work and project pages', async () => 
 test('Noah has a case study on its own page only', async () => {
   const text = async (path) => (await fetch(`${base}${path}`)).text();
   assert.match(await text('/work/noah'), /The hard parts\..*Several platforms/s);
+  assert.match(await text('/work/noah'), /launches on Android and iOS first/);
   assert.match(await text('/llms-full.txt'), /#### The hard parts\./);
   assert.doesNotMatch(await text('/work/artwerk'), /The hard parts/);
 });

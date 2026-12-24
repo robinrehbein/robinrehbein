@@ -25,7 +25,7 @@ function NoahArchitecture() {
         <Box title="Backend" tech="Kotlin and Ktor" className="col-span-2 md:col-span-4 print-shadow-green" />
       </div>
       <figcaption className="font-serif italic mt-6">
-        Two native apps on one shared core, and contracts that the apps and the backend have in common.
+        What launches first: two native apps on one shared core, and contracts they have in common with the backend.
       </figcaption>
     </figure>
   );
