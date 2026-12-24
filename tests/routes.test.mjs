@@ -72,6 +72,8 @@ test('unsupported page POST preserves the portfolio error document', async () =>
 test('the about page keeps the portrait and shows the Noah founders', async () => {
   const html = await (await fetch(`${base}/about`)).text();
   assert.match(html, /src="\/me_coast\.webp"/);
+  assert.match(html, /my dachshund Oskar/);
+  assert.match(html, /AI forward deployed engineer/);
   assert.match(html, /<figure[^>]*>.*src="\/noah_founders\.webp".*<figcaption[^>]*>.*href="\/work\/noah".*<\/figure>/s);
   assert.equal((await fetch(`${base}/noah_founders_cloud.webp`)).status, 200);
 });

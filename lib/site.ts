@@ -327,7 +327,7 @@ export const positions: Position[] = [
     current: true,
     brandColor: "#ff0651",
     description:
-      "At Mimacom, a software and consulting company, I design and build software for client projects as a senior engineer — from architecture decisions to shipping code.",
+      "At Mimacom, a software and consulting company, I design and build software for client projects as a senior engineer — from architecture decisions to shipping code. I also work as an AI forward deployed engineer, support pre-sales on AI topics and help wherever AI comes up.",
   },
   {
     role: "Co-Founder",

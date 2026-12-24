@@ -53,9 +53,9 @@ export default function About() {
             </p>
             <p className="mb-8 max-w-prose">
               I also love biking, which takes me on exciting adventures as I
-              explore hidden trails. And my
-              journey into the world of coffee as a barista has deepened my
-              appreciation for every cup I make.
+              explore hidden trails. On walks, my dachshund Oskar comes along.
+              And my journey into the world of coffee as a barista has deepened
+              my appreciation for every cup I make.
             </p>
             <ul className="flex flex-wrap gap-3">
               {likes.map((like) => (
