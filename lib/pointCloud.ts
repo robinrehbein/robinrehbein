@@ -76,7 +76,9 @@ void main() {
   float loose = max(1.0 - t, max(uBurst, uDepth));
   vCol = aCol; vRound = clamp(loose * 2.0, 0.0, 1.0);
   float w = uDist - p.z;
-  gl_PointSize = uCell * 1.25 * aScale * mix(1.0, 0.9 + aLum * 1.1, clamp(loose * 1.5, 0.0, 1.0)) * uDist / w;
+  float size = uCell * 1.25 * aScale * mix(1.0, 0.9 + aLum * 1.1, clamp(loose * 1.5, 0.0, 1.0)) * uDist / w;
+  // In the finished picture every point reaches a full pixel past its cell; rounding would otherwise leave a grid of gaps.
+  gl_PointSize = mix(max(size, uCell * aScale + 1.0), size, vRound);
   // Depth for the depth test: points nearer the viewer (larger p.z) win, so the person is never covered by the background.
   gl_Position = vec4(p.x * uDist, p.y * uDist / uAsp, -p.z * 0.5, w);
 }`;
@@ -86,15 +88,14 @@ precision mediump float;
 varying float vRound; varying float vAlpha; varying vec3 vCol;
 void main() {
   vec2 d = gl_PointCoord - 0.5;
-  float sq = step(max(abs(d.x), abs(d.y)), 0.5);
   float rd = smoothstep(0.5, 0.2, length(d));
-  float a = mix(sq, rd, vRound) * vAlpha;
+  float a = mix(1.0, rd, vRound) * vAlpha;
   // Invisible fragments must not write depth and hide the points behind them.
   if (a < 0.02) discard;
   gl_FragColor = vec4(vCol, a);
 }`;
 
-function loadPoints({ src, cols, rows, color }: CloudData): Promise<Point[]> {
+function loadPoints({ src, cols, rows, color }: CloudData, evenGrid: boolean): Promise<Point[]> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -114,7 +115,8 @@ function loadPoints({ src, cols, rows, color }: CloudData): Promise<Point[]> {
         // The background is part of the picture too, but at half resolution: one double-size point per
         // 2×2 block. Where the block's top-left pixel belongs to the person, its background pixels get
         // normal points instead, so no paper shows through along the outline.
-        const bg = bgAt(i);
+        // With evenGrid the grid is already coarse, and the background keeps every cell.
+        const bg = !evenGrid && bgAt(i);
         const anchor = gx % 2 === 0 && gy % 2 === 0;
         const anchorBg = bgAt((((gy >> 1) << 1) * cols + ((gx >> 1) << 1)) * 4);
         if (bg && !anchor && anchorBg) continue;
@@ -162,11 +164,16 @@ function inkDelays(pts: Point[], ink: Ink): Float32Array {
 
 export type PointCloud = { replay: () => void; destroy: () => void };
 
-export async function createPointCloud(stage: HTMLElement, canvas: HTMLCanvasElement, photo: HTMLElement, data: CloudData, signal?: AbortSignal): Promise<PointCloud> {
+const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+
+export async function createPointCloud(stage: HTMLElement, canvas: HTMLCanvasElement, photo: HTMLElement, source: CloudData, signal?: AbortSignal): Promise<PointCloud> {
+  // On a small stage the points would shrink to about a pixel: use every second one, so they stay visible as dots.
+  const small = stage.clientWidth * pixelRatio() / source.cols < 1.4;
+  const data = small ? { ...source, cols: source.cols / 2, rows: source.rows / 2 } : source;
   const ctx = canvas.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: false, depth: true });
   if (!ctx) throw new Error("WebGL unavailable");
   const gl: WebGLRenderingContext = ctx;
-  const pts = await loadPoints(data);
+  const pts = await loadPoints(data, small);
   signal?.throwIfAborted();
   const asp = data.rows / data.cols;
 
@@ -216,7 +223,7 @@ export async function createPointCloud(stage: HTMLElement, canvas: HTMLCanvasEle
   gl.clearColor(0, 0, 0, 0);
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = pixelRatio();
     const w = Math.round(stage.clientWidth * dpr), h = Math.round(stage.clientHeight * dpr);
     canvas.width = w; canvas.height = h;
     gl.viewport(0, 0, w, h);
