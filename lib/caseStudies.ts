@@ -69,7 +69,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         points: [
           { title: "Events, not a mirrored terminal", text: "The hub reads structured events from the agents. That is why a tool call, a question or a diff can be a proper native view on a small screen. A terminal view exists, but it is optional." },
           { title: "One protocol, tested from both sides", text: "The apps are written in Kotlin, the hub in TypeScript. Both run their tests against the same example messages, so a change to the protocol has to work on both ends." },
-          { title: "A core with a size limit", text: "The hub's core may not grow beyond 25,000 lines, and a check enforces it. Extras such as chat search plug in as modules and can be removed without breaking the core." },
+          { title: "A small core", text: "The hub doesn't run the agent loop. Thinking and using tools stay with the agents. Its core sticks to what has to work every time, such as sessions, questions, approvals and notifications. Everything else, such as chat search, is an add-on that can be removed without breaking it." },
         ],
       },
       {
