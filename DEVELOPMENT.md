@@ -21,7 +21,7 @@ Tests require a production build. `TEST_BASE_URL` can target an already running 
 
 ## Deployment
 
-Coolify builds the multistage Dockerfile from the reviewed commit. The production image runs as the unprivileged `node` user, listens on `0.0.0.0:8000` and includes an HTTP healthcheck. No database is required. `GITHUB_TOKEN` is optional: with it, `/contributions.json` serves the GitHub contribution calendar behind the footer's GitHub link; without it, the route answers 503 and the rest of the site works as usual. A token without any repository permissions is enough; set it as a runtime variable, not a build variable. `ADMIN_PASSWORD` and `DENO_KV_PATH` are obsolete and must not be configured.
+Coolify builds the multistage Dockerfile from the reviewed commit. The production image runs as the unprivileged `node` user, listens on `0.0.0.0:8000` and includes an HTTP healthcheck. When a deploy stops the old container, `/healthz` answers 503 and the server keeps serving for `DRAIN_MS` (8 seconds), so the proxy can move traffic to the new one without failed requests. This relies on the Dockerfile's healthcheck; a healthcheck configured in Coolify should request `/healthz` with a similarly short interval. No database is required. `GITHUB_TOKEN` is optional: with it, `/contributions.json` serves the GitHub contribution calendar behind the footer's GitHub link; without it, the route answers 503 and the rest of the site works as usual. A token without any repository permissions is enough; set it as a runtime variable, not a build variable. `ADMIN_PASSWORD` and `DENO_KV_PATH` are obsolete and must not be configured.
 
 ## Structure
 
