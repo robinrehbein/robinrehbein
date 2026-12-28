@@ -184,6 +184,8 @@ export interface SideProject {
   title: string;
   /** Public link (usually GitHub). Omit for private projects. */
   href?: string;
+  /** Public Google Play Store listing URL, when published. */
+  playStoreUrl?: string;
   /** Shown instead of a link when there is no public repository. */
   note?: string;
   tagline: string;
@@ -223,6 +225,7 @@ export const sideProjects: SideProject[] = [
     slug: "dottie",
     title: "Dottie.",
     href: "https://github.com/robinrehbein/dottie.",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=de.robinrehbein.pointless",
     tagline: "A retro pixel reaction game — one tap decides.",
     description:
       "A dot circles a track; tap while it crosses the green zone, hit the bright center for PERFECT streaks. Rising scores unlock twists like pulsing, drifting and chained zones. Daily challenge, unlockable skins, a Wear OS companion — everything drawn in code, no assets.",

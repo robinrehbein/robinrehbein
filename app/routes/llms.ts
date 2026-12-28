@@ -22,7 +22,7 @@ export function loader() {
     ...projects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}) — ${p.role}. ${p.description} Tech: ${p.tech}.${p.href ? ` Live: ${p.href}` : ""}`),
     "",
     "## Side projects",
-    ...sideProjects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}): ${p.tagline}${p.href ? ` Source: ${p.href}` : ""}`),
+    ...sideProjects.map((p) => `- [${p.title}](${site.url}${projectPath(p.slug)}): ${p.tagline}${p.playStoreUrl ? ` Google Play: ${p.playStoreUrl}` : ""}${p.href ? ` Source: ${p.href}` : ""}`),
     "",
     "## Certifications",
     ...certifications.map((c) => `- ${c.title}${c.issuer ? ` (${c.issuer}${c.year ? `, ${c.year}` : ""})` : ""}`),

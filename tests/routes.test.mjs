@@ -251,3 +251,25 @@ test('project pages mark Work as the current section', async () => {
   const html = await (await fetch(`${base}/work/noah`)).text();
   assert.match(html, /<a href="\/work" aria-current="true"/);
 });
+
+test('Dottie displays the Google Play badge and exposes the store link in schema and llms files', async () => {
+  const playUrl = 'https://play.google.com/store/apps/details?id=de.robinrehbein.pointless';
+  for (const path of ['/work', '/work/dottie']) {
+    const html = await (await fetch(`${base}${path}`)).text();
+    assert.ok(html.includes(`href="${playUrl}"`), `missing Play Store link on ${path}`);
+    assert.ok(html.includes('Get it on'), `missing "Get it on" label on ${path}`);
+    assert.ok(html.includes('Google Play'), `missing "Google Play" label on ${path}`);
+  }
+
+  const dottieHtml = await (await fetch(`${base}/work/dottie`)).text();
+  const schemas = [...dottieHtml.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+    .flatMap(m => [].concat(JSON.parse(m[1])));
+  const appSchema = schemas.find(s => s['@type'] === 'SoftwareSourceCode');
+  assert.ok(appSchema, 'missing SoftwareSourceCode schema on /work/dottie');
+  assert.ok(Array.isArray(appSchema.sameAs) && appSchema.sameAs.includes(playUrl), 'sameAs missing Play Store URL');
+
+  for (const path of ['/llms.txt', '/llms-full.txt']) {
+    const text = await (await fetch(`${base}${path}`)).text();
+    assert.ok(text.includes(playUrl), `missing Play Store URL in ${path}`);
+  }
+});

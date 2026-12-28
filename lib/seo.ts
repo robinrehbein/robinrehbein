@@ -49,8 +49,12 @@ export function labSchema(p: SideProject) {
     "inLanguage": "en",
   };
   // Public repositories are source code; private projects are plain creative works.
-  return p.href
-    ? { ...base, "@type": "SoftwareSourceCode", "codeRepository": p.href, "sameAs": p.href, "programmingLanguage": p.tech.split(" · ")[0] }
+  if (p.href) {
+    const sameAs = p.playStoreUrl ? [p.href, p.playStoreUrl] : p.href;
+    return { ...base, "@type": "SoftwareSourceCode", "codeRepository": p.href, "sameAs": sameAs, "programmingLanguage": p.tech.split(" · ")[0] };
+  }
+  return p.playStoreUrl
+    ? { ...base, "@type": "CreativeWork", "sameAs": p.playStoreUrl }
     : { ...base, "@type": "CreativeWork" };
 }
 

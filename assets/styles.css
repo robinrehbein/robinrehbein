@@ -548,3 +548,57 @@ html:has(dialog[open]) { overflow: hidden; }
 .push-bricks-headline { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 600; }
 .push-bricks-headline em { font-family: var(--font-serif); font-style: italic; font-weight: 400; text-transform: none; color: var(--color-mustard-deep); }
 .push-bricks-copy { max-width: 44ch; margin: 0; }
+
+/* Google Play badge in the site's editorial print style */
+.play-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-forest);
+  color: var(--color-cream);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.play-badge:is(:hover, :focus-visible) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--color-mustard);
+}
+
+.play-badge-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
+
+.play-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.play-badge-eyebrow {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+  margin-bottom: 0.15rem;
+}
+
+.play-badge-store {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-badge:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
