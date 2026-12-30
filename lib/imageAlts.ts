@@ -25,7 +25,6 @@ const imageAlts: Record<string, string> = {
   "/mephi_trap.webp": "A Mephi the Daemon level: spikes on the floor while the devil comments “Nice floor, right? Very pointy.”",
   "/mininetworks_town.webp": "Mini Networks in 1998: an isometric town whose computers are wired with ISDN and DSL cables",
   "/mininetworks_wireless.webp": "Mini Networks in 2016: a radio mast connects phones and tablets around it",
-  "/noah_founders.webp": "Noah's founders Fabian and Robin on a rooftop terrace in front of a city skyline",
   "/noah_landing_desktop.webp": "Noah home page on desktop: “Das Gruppenkonto für Vereine” above a photo of football players",
   "/noah_landing_mobile.webp": "Noah home page on a phone, with the button to join the waitlist",
   "/pocketpi_chat.webp": "A PocketPi chat with the coding agent, with a file the agent has read",

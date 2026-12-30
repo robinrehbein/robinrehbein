@@ -92,7 +92,6 @@ export const projects: Project[] = [
     images: [
       "/noah_landing_desktop.webp",
       "/noah_landing_mobile.webp",
-      "/noah_founders.webp",
     ],
   },
   {

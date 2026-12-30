@@ -35,7 +35,6 @@ export const imageSizes: Record<string, [number, number]> = {
   "/mephi_trap.webp": [1280, 720],
   "/mininetworks_town.webp": [405, 720],
   "/mininetworks_wireless.webp": [405, 720],
-  "/noah_founders.webp": [1600, 1081],
   "/noah_landing_desktop.webp": [1440, 1000],
   "/noah_landing_mobile.webp": [780, 1688],
   "/og-image.jpg": [1200, 630],

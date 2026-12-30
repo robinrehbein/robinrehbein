@@ -76,13 +76,15 @@ test('unsupported page POST preserves the portfolio error document', async () =>
   assert.match(html, /href="\/privacy"/);
   assert.doesNotMatch(html, /Unexpected Application Error|\.tsx:\d+|stack trace/i);
 });
-test('the about page keeps the portrait and shows the Noah founders', async () => {
+test('the about page keeps the portrait and omits the Noah founders photo', async () => {
   const html = await (await fetch(`${base}/about`)).text();
   assert.match(html, /src="\/me_coast\.webp"/);
   assert.match(html, /my dachshund Oskar/);
   assert.match(html, /AI forward deployed engineer/);
-  assert.match(html, /<figure[^>]*>.*src="\/noah_founders\.webp".*<figcaption[^>]*>.*href="\/work\/noah".*<\/figure>/s);
-  assert.equal((await fetch(`${base}/noah_founders_cloud.webp`)).status, 200);
+  assert.doesNotMatch(html, /noah_founders/);
+  assert.equal((await fetch(`${base}/noah_founders.webp`)).status, 404);
+  assert.equal((await fetch(`${base}/noah_founders_cloud.webp`)).status, 404);
+  assert.doesNotMatch(await (await fetch(`${base}/work/noah`)).text(), /noah_founders/);
 });
 test('project status is shown on the home, work and project pages', async () => {
   for (const path of ['/', '/work', '/work/noah']) {
